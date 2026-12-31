@@ -8,6 +8,8 @@ LowKey is a local bass practice app built in Rust. Separate bass from a recordin
 
 *An A minor scale at 0.75× speed. The shaded measure repeats while the purple highlight follows the current note.*
 
+[Download the A minor exercise](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.wav) (WAV, 40 seconds, 96 BPM) or open `assets/A Minor Scale.wav` from your checkout.
+
 ## Build from source
 
 Install stable Rust for Windows x64 (MSVC), Visual Studio C++ Build Tools and the Windows SDK. Run these commands in PowerShell from the repository root. The first build needs network access for dependencies.
@@ -23,7 +25,7 @@ if (!(Test-Path LowKey.json)) { Copy-Item LowKey.example.json LowKey.json }
 - **Optional NVIDIA acceleration** uses a second Rust build and separate model and runtime files. See [Stem separation](#stem-separation).
 - **Optional Rocksmith audio** requires [vgmstream for Windows](https://github.com/vgmstream/vgmstream/releases/tag/r2168). Extract the CLI and its DLLs into `vgm/`. See [Rocksmith search](#rocksmith-search) for song requirements.
 
-The repository excludes models, installed runtimes, personal settings and music. Keep custom song and guide folders outside the checkout or add them to `.git/info/exclude` before staging changes.
+The repository excludes models, installed runtimes, personal settings and personal music libraries. Keep custom song and guide folders outside the checkout or add them to `.git/info/exclude` before staging changes.
 
 ### Tests
 

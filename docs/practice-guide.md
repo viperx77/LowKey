@@ -2,7 +2,9 @@
 
 [Back to LowKey](../README.md) · [Build and setup](../README.md#build-from-source) · [Fix timing](#fix-timing)
 
-Try learning one measure by ear, then play it with the band. The screenshots use an A minor scale from a demo library. You can follow the same steps with your own recording.
+[Download A Minor Scale.wav](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.wav) or use `assets/A Minor Scale.wav` from the repository. This 40-second exercise plays the A natural minor scale up and down four times at 96 BPM in 4/4. The last two beats of each pass repeat the low A.
+
+The demo contains synthesized bass alone. Keep the metronome on when you mute the bass to practice on your own. To play along with a band, import a full recording instead.
 
 ## 1. Import a recording
 
