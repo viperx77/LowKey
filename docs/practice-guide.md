@@ -2,9 +2,9 @@
 
 [Back to LowKey](../README.md) · [Build and setup](../README.md#build-from-source) · [Fix timing](#fix-timing)
 
-[Download A Minor Scale.wav](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.wav) or use `assets/A Minor Scale.wav` from the repository. This 40-second exercise plays the A natural minor scale up and down four times at 96 BPM in 4/4. The last two beats of each pass repeat the low A.
+[Download A Minor Scale.mp3](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.mp3) or use `assets/A Minor Scale.mp3` from the repository. Count four quarter-note kicks before playing. The bass enters at 0:02.5 and plays the A natural minor scale up and down twice at 96 BPM in 4/4. The kick continues on every beat for the full 22.5 seconds.
 
-The demo contains synthesized bass alone. Keep the metronome on when you mute the bass to practice on your own. To play along with a band, import a full recording instead.
+To match the screenshots, pause at 0:00, choose **4/4**, set **BPM** to **96**, and click **Beat 1 here**. The bass rests for the entire first measure.
 
 ## 1. Import a recording
 
@@ -18,15 +18,15 @@ The screenshots show album art lookup turned off. If you enable it, LowKey sends
 
 ## 2. Listen and find the notes
 
-Press **Space** to play or pause. Choose **Solo bass** to hear the part clearly. Set the speed to **0.75×** and turn on the **Metronome**. In this example, the original 96 BPM becomes 72 BPM during playback.
+Press **Space** to play or pause. Toggle **Solo bass** to hear the part alone, then switch back to the full mix. Set the speed to **0.75×** and leave the **Metronome** off to hear just the recorded pulse with the bass in the full mix. In this example, the original 96 BPM becomes 72 BPM during playback.
 
-![Playback controls with 0.75× speed, metronome enabled, 4/4 time and Both selected](images/settings.png)
+![Playback controls with 0.75× speed, metronome off, 4/4 time and Both selected](images/settings.png)
 
 Choose **Tab only** to see where to put your fingers, **Bass clef** to read the staff, or **Both** to line them up. Leave **Follow** on to keep upcoming measures in view.
 
-![Four-string tab with fret 3 on the D string highlighted in the second measure](images/tab.png)
+![Four-string tab with fret 2 on the A string highlighted in the second measure](images/tab.png)
 
-Read the tab from left to right. The top line is the G string and the bottom line is E. A **0** means play the open string. In the shaded measure, play frets **2** and **3** on D, then **0** and **2** on G. The bright purple **3** marks the current note.
+Read the tab from left to right. The top line is the G string and the bottom line is E. A **0** means play the open string. In the shaded measure, play the open A string, frets **2** and **3** on A, then the open D string. The bright purple **2** marks the current note.
 
 If a shift feels awkward, try **Favor open strings**, **Favor fretted notes** or **Near fret 5** under **Fingering**. The same pitch can often be played on another string.
 
@@ -35,7 +35,7 @@ If a shift feels awkward, try **Favor open strings**, **Favor fretted notes** or
 1. Click anywhere in the score to hear that point in the recording.
 2. Drag from the start to the end of the passage. Release to set **A** and **B** and turn on **Loop**. You can drag across rows.
 3. Press **Space** if paused. The wide purple band stays in place while the narrow highlight follows each note.
-4. Choose **Mute bass** and play the part yourself. When the passage feels comfortable, move up to **0.9×**, then **1×**.
+4. Choose **Mute bass** and play the part yourself over the kick drum. When the passage feels comfortable, move up to **0.9×**, then **1×**.
 
 ![Bass clef and tab aligned with a purple loop over measure two and the current note highlighted on both lines](images/practice.png)
 

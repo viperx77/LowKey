@@ -8,7 +8,7 @@ LowKey is a local bass practice app built in Rust. Separate bass from a recordin
 
 *An A minor scale at 0.75× speed. The shaded measure repeats while the purple highlight follows the current note.*
 
-[Download the A minor exercise](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.wav) (WAV, 40 seconds, 96 BPM) or open `assets/A Minor Scale.wav` from your checkout.
+[Download the A minor exercise](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.mp3) (MP3, 22.5 seconds, 96 BPM) with a four-beat kick count-in and two passes through the scale or open `assets/A Minor Scale.mp3` from your checkout.
 
 ## Build from source
 

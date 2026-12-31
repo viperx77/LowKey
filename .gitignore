@@ -19,8 +19,8 @@
 *.wem
 *.pdf
 *.wav
-!/assets/A Minor Scale.wav
 *.mp3
+!/assets/A Minor Scale.mp3
 *.flac
 *.m4a
 *.ogg
