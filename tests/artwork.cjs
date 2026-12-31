@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict')
+const source=require('node:fs').readFileSync('src/artwork.js','utf8')
+const {albumQuery,albumMatches}=new Function(source+';return {albumQuery,albumMatches}')()
+assert.equal(albumQuery('CD1 04 - Artist_Name - Song (Official Video)').query,'Artist Name Song')
+assert.equal(albumQuery('2 Minutes to Midnight').query,'2 Minutes to Midnight')
+assert.equal(albumQuery('01. Band — Track [2020 Remaster]').query,'Band Track')
+const a={title:'Song',artist:'Band',key:'a',seconds:180,rank:900}
+const b={...a,artist:'Cover Band',key:'b'}
+const match=(q,rows,seconds=180)=>albumMatches(rows,albumQuery(q),seconds)
+assert(match('Band - Song',[b,a]).confident)
+assert(match('Song - Band',[a]).confident)
+assert(!match('Song',[a,b]).confident)
+assert(!match('Song',[a],210).confident)
+assert(!match('Wrong artist - Song',[a]).confident)
+assert.equal(match('Song',[a,a]).sorted.length,1)
+assert(!match('Song',[]).confident)
+console.log('Album filename and matching tests passed')

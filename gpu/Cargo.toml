@@ -1,0 +1,10 @@
+[package]
+name="lowkey-cuda"
+version="0.1.0"
+edition="2024"
+license="MIT"
+[dependencies]
+charon-audio={path="vendor/charon-audio"}
+anyhow="1"
+[profile.release]
+opt-level=2

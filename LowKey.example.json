@@ -1,0 +1,42 @@
+{
+  "rocksmith": {
+    "songs_folder": "Rocksmith",
+    "reference_folders": [
+      "References"
+    ],
+    "scan_depth": 16
+  },
+  "paths": {
+    "library": "Library",
+    "guides": "Guides",
+    "decoder": "vgm/vgmstream-cli.exe",
+    "cpu_model": "htdemucs.onnx",
+    "gpu_folder": "gpu",
+    "gpu_model": "core.onnx",
+    "cuda_libraries": null
+  },
+  "separation": {
+    "engine": "cuda",
+    "threads": 6,
+    "shifts": 1
+  },
+  "imports": {
+    "audio_mb": 150,
+    "pdf_mb": 25,
+    "pdf_pages": 60,
+    "find_album_art": true
+  },
+  "practice": {
+    "view": "tab",
+    "rhythm": "simple",
+    "fingering": "auto",
+    "metronome": false,
+    "click_volume": 55,
+    "follow": true,
+    "show_techniques": true
+  },
+  "startup": {
+    "port": 0,
+    "open_browser": true
+  }
+}
