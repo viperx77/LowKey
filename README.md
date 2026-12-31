@@ -2,6 +2,12 @@
 
 LowKey is a local bass practice app built in Rust. Separate bass from a recording, follow synchronized tablature or bass-clef notation, and loop passages at a slower tempo. Saved songs reopen without repeating separation.
 
+[Practice guide with screenshots](docs/practice-guide.md) · [Build from source](#build-from-source) · [Configuration](#configuration) · [Rocksmith setup](#rocksmith-search)
+
+![LowKey showing synchronized bass clef and tablature with a highlighted practice loop](docs/images/practice.png)
+
+*An A minor scale at 0.75× speed. The shaded measure repeats while the purple highlight follows the current note.*
+
 ## Build from source
 
 Install stable Rust for Windows x64 (MSVC), Visual Studio C++ Build Tools and the Windows SDK. Run these commands in PowerShell from the repository root. The first build needs network access for dependencies.
