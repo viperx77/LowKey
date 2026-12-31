@@ -19,11 +19,20 @@ fn main() {
                 .max()
         })
         .unwrap_or_else(|| PathBuf::from("rc.exe"));
-    let output = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("LowKey.res");
+    let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
+    let output = out.join("LowKey.res");
+    let version = env!("CARGO_PKG_VERSION");
+    let numbers = format!("{},{},{},0", env!("CARGO_PKG_VERSION_MAJOR"),
+        env!("CARGO_PKG_VERSION_MINOR"), env!("CARGO_PKG_VERSION_PATCH"));
+    let resource = fs::read_to_string("assets/LowKey.rc").unwrap()
+        .replace("@VERSION_NUMBERS@", &numbers)
+        .replace("@VERSION@", version);
+    let source = out.join("LowKey.rc");
+    fs::write(&source, resource).unwrap();
     let status = Command::new(compiler)
         .args(["/nologo", "/fo"])
         .arg(&output)
-        .arg("assets/LowKey.rc")
+        .arg(source)
         .status()
         .expect("Install the Windows SDK or set RC to rc.exe");
     assert!(status.success(), "Failed to compile LowKey icon");

@@ -227,7 +227,7 @@ impl Config {
         Self::parse(base, &data).with_context(|| format!("Check {}", file.display()))
     }
     pub fn client(&self) -> Vec<u8> {
-        let ui = serde_json::json!({"rocksmith":self.rocksmith.songs_folder,"engine":self.separation.engine,
+        let ui = serde_json::json!({"version":env!("CARGO_PKG_VERSION"),"rocksmith":self.rocksmith.songs_folder,"engine":self.separation.engine,
        "practice":self.practice,"imports":self.imports});
         format!("const lowkeyConfig={ui};").into_bytes()
     }

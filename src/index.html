@@ -134,7 +134,7 @@
 <small id=refError role=alert></small></details><small id=refStatus role=status></small>
 </section>
 <section class=tools id=helpPanel hidden aria-label="Shortcuts">
- <div id=gestures><span><kbd>Space</kbd> Play or pause</span><span><kbd>W</kbd> Stop and rewind</span>
+ <div id=gestures><span id=appVersion></span><span><kbd>Space</kbd> Play or pause</span><span><kbd>W</kbd> Stop and rewind</span>
  <span><kbd>Esc</kbd> Cancel count-in or drag</span><span>Click a measure to seek</span><span>Drag to loop</span><span>Right-click a note to edit</span></div>
 </section>
 <dialog id=techEditor aria-labelledby=techTitle><h2 id=techTitle>Note technique</h2>
@@ -177,6 +177,7 @@ function closeTools(){
  const button=open.find(b=>b===document.activeElement||$(b.getAttribute('aria-controls')).contains(document.activeElement))||open.at(-1);
  if(button){setTool(button,false);button.focus({preventScroll:true})}
 }
+$('appVersion').textContent='LowKey v'+lowkeyConfig.version;
 engine.value=lowkeyConfig.engine;
 $('audioLimit').textContent=lowkeyConfig.imports.audio_mb;
 $('follow').checked=lowkeyConfig.practice.follow;

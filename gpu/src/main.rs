@@ -2,6 +2,10 @@ use anyhow::{Context, Result, ensure};
 use charon_audio::{ExecutionProvider, ModelContract, Separator, SeparatorConfig};
 use std::io::{BufWriter, Write};
 fn main() -> Result<()> {
+    if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--version")) {
+        println!("LowKey CUDA {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
     let mut args = std::env::args_os().skip(1);
     let input = args.next().context("Missing input")?;
     let output = args.next().context("Missing output")?;

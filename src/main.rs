@@ -293,6 +293,10 @@ mod artwork;
 mod techniques;
 mod rocksmith;
 fn main() -> Result<()> {
+    if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--version")) {
+        println!("LowKey {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
     std::env::set_current_dir(std::env::current_exe()?.parent().unwrap())?;
     config::init()?;
     let server = Server::http(("127.0.0.1",config::get().startup.port)).map_err(|e| anyhow::anyhow!("{e}"))?;
