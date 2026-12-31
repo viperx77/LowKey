@@ -41,6 +41,8 @@ If a shift feels awkward, try **Favor open strings**, **Favor fretted notes** or
 
 Click **Loop** to stop repeating. Clicking outside the selection also turns looping off.
 
+To hear the count-in again, click **Go to start** to the left of Play. Playback continues if the song is playing and stays paused if you paused it. Press **W** to stop and return to 0:00, then **Space** when you’re ready. Both controls keep the A/B markers and switch off any loop that starts after 0:00.
+
 ## 4. Correct a technique
 
 Turn on **Techniques**, then right-click a note to open **Note technique**. Use **Attack** to mark a slap or pop. Set **Slide in** and **Slide out** independently. The example marks a slap followed by an upward slide.

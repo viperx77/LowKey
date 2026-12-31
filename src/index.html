@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" sizes="128x128" href="/mark.png"><title>LowKey • Practice studio</title>
 <style>
 @font-face{font-family:Music;src:url(/music.otf)}
-*{box-sizing:border-box}body{margin:0;background:#121218;color:#f6f5fa;font:15px "Segoe UI",sans-serif;--m:#c3afff;--panel:#1e1e28;--line:#343440}main,header{width:min(1140px,92%);margin:auto}header,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:32px}.brand{font-size:23px;font-weight:700;letter-spacing:-1px;display:flex;align-items:center;gap:10px}.end{margin-left:auto}small,.dim{color:#aaaaba}small{font-size:13px}b{font-weight:600}button,select,input{font:inherit;color:inherit;accent-color:var(--m)}button,select,input[type=number]{background:#2a2a37;border:1px solid #424250;border-radius:9px;padding:9px 14px}button,select,input[type=range]{cursor:pointer}button:hover,select:hover{border-color:var(--m)}button:disabled{opacity:.5;cursor:wait}.primary,.on{background:var(--m);color:#211839;font-weight:650;border-color:transparent}.primary:hover,.on:hover{background:#d7caff}#hero{background:linear-gradient(110deg,#242334,#29233e);border:1px solid #413951;border-radius:24px;position:relative;overflow:hidden;padding:clamp(28px,5vw,72px);margin-top:6vh}#art{position:absolute;right:0;top:0;height:100%;width:52%;pointer-events:none}article{position:relative;max-width:50%}h1{font-size:clamp(38px,5vw,70px);line-height:1.04;letter-spacing:-.055em;margin:20px 0}p{font-size:17px;line-height:1.6;color:#c4bfd1;max-width:420px}.large{margin:14px 0;padding:15px 24px;font-size:16px}.tag{color:var(--m);font-weight:650;font-size:12px;letter-spacing:2px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:34px 8px}.features b{display:block;font-size:17px;margin-bottom:8px}.features small{line-height:1.6;font-size:14px}.features span{color:var(--m);margin-right:10px}h2{letter-spacing:-1px;margin:0 0 4px;font-size:28px;overflow-wrap:anywhere}.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}#player{position:sticky;top:4px;z-index:2;box-shadow:0 8px 14px #1113}#seek{flex:1;min-width:130px}#play{width:52px;height:46px;font-size:20px}.mono{font:14px Consolas,monospace}label{display:inline-flex;align-items:center;gap:8px}label input[type=range]{width:100px}#score{background:#fffdf7;border-radius:15px;padding:8px 14px;margin:14px 0 40px;overflow:hidden}#score svg{display:block;width:100%;cursor:pointer}#score svg+svg{border-top:1px solid #ddd}#score text{user-select:none}.music{font:40px Music}.active{fill:#7837de}.active .halo{fill:#9c72ff40}input[type=number]{width:80px;padding:7px}#busy{text-align:center;padding:12vh 12px}progress{accent-color:var(--m);width:60%}#error{color:#ffbea9}#error:empty,[hidden]{display:none!important}#controls{gap:10px}.drag #hero{border-color:var(--m)}@media(max-width:760px){article{max-width:100%}#art{opacity:.19}.features{grid-template-columns:1fr}#hero{margin-top:0}header small{display:none}.box{padding:10px}.row{gap:8px}#player{position:static}#score{padding:2px}button,select{padding:8px}label input[type=range]{width:76px}}@media print{body{background:white;color:black}header,.row,#player,#error,#home,#busy{display:none!important}#score{overflow:visible;padding:0}#score svg{break-inside:avoid}.active{fill:black}.halo,.cursor{display:none}#studio>.row:first-child{display:block}#studio button{display:none}}
+*{box-sizing:border-box}body{margin:0;background:#121218;color:#f6f5fa;font:15px "Segoe UI",sans-serif;--m:#c3afff;--panel:#1e1e28;--line:#343440}main,header{width:min(1140px,92%);margin:auto}header,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid var(--line);margin-bottom:32px}.brand{font-size:23px;font-weight:700;letter-spacing:-1px;display:flex;align-items:center;gap:10px}.end{margin-left:auto}small,.dim{color:#aaaaba}small{font-size:13px}b{font-weight:600}button,select,input{font:inherit;color:inherit;accent-color:var(--m)}button,select,input[type=number]{background:#2a2a37;border:1px solid #424250;border-radius:9px;padding:9px 14px}button,select,input[type=range]{cursor:pointer}button:hover,select:hover{border-color:var(--m)}button:disabled{opacity:.5;cursor:wait}.primary,.on{background:var(--m);color:#211839;font-weight:650;border-color:transparent}.primary:hover,.on:hover{background:#d7caff}#hero{background:linear-gradient(110deg,#242334,#29233e);border:1px solid #413951;border-radius:24px;position:relative;overflow:hidden;padding:clamp(28px,5vw,72px);margin-top:6vh}#art{position:absolute;right:0;top:0;height:100%;width:52%;pointer-events:none}article{position:relative;max-width:50%}h1{font-size:clamp(38px,5vw,70px);line-height:1.04;letter-spacing:-.055em;margin:20px 0}p{font-size:17px;line-height:1.6;color:#c4bfd1;max-width:420px}.large{margin:14px 0;padding:15px 24px;font-size:16px}.tag{color:var(--m);font-weight:650;font-size:12px;letter-spacing:2px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:34px 8px}.features b{display:block;font-size:17px;margin-bottom:8px}.features small{line-height:1.6;font-size:14px}.features span{color:var(--m);margin-right:10px}h2{letter-spacing:-1px;margin:0 0 4px;font-size:28px;overflow-wrap:anywhere}.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}#player{position:sticky;top:4px;z-index:2;box-shadow:0 8px 14px #1113}#seek{flex:1;min-width:130px}#toStart{display:grid;place-items:center;width:44px;height:46px;padding:0}#play{width:52px;height:46px;font-size:20px}.mono{font:14px Consolas,monospace}label{display:inline-flex;align-items:center;gap:8px}label input[type=range]{width:100px}#score{background:#fffdf7;border-radius:15px;padding:8px 14px;margin:14px 0 40px;overflow:hidden}#score svg{display:block;width:100%;cursor:pointer}#score svg+svg{border-top:1px solid #ddd}#score text{user-select:none}.music{font:40px Music}.active{fill:#7837de}.active .halo{fill:#9c72ff40}input[type=number]{width:80px;padding:7px}#busy{text-align:center;padding:12vh 12px}progress{accent-color:var(--m);width:60%}#error{color:#ffbea9}#error:empty,[hidden]{display:none!important}#controls{gap:10px}.drag #hero{border-color:var(--m)}@media(max-width:760px){article{max-width:100%}#art{opacity:.19}.features{grid-template-columns:1fr}#hero{margin-top:0}header small{display:none}.box{padding:10px}.row{gap:8px}#player{position:static}#score{padding:2px}button,select{padding:8px}label input[type=range]{width:76px}}@media print{body{background:white;color:black}header,.row,#player,#error,#home,#busy{display:none!important}#score{overflow:visible;padding:0}#score svg{break-inside:avoid}.active{fill:black}.halo,.cursor{display:none}#studio>.row:first-child{display:block}#studio button{display:none}}
 #library{padding:20px 0}#songs{margin-top:24px}.song{padding:20px 0;border-top:1px solid var(--line)}.name{flex:1;min-width:120px;overflow-wrap:anywhere}.name b{display:block;font-size:18px;margin-bottom:5px}.icon{background:#302843;color:var(--m);border-radius:12px;font-size:24px;padding:10px 17px}#filter{padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:10px;max-width:100%}.remove{color:#c9c4d4;background:none}.views{display:flex;gap:4px;background:#1e1e28;border-radius:12px;padding:4px}.views button{border:none}.views button:not(.on){background:transparent}.views button:hover{outline:1px solid var(--m)}
 .sync{padding-top:12px;margin-top:14px;border-top:1px solid var(--line);gap:9px}.sync button{font-size:13px;padding:6px 10px}.sync output{min-width:79px;text-align:center;color:var(--m)}#syncRange{flex:1;min-width:90px;max-width:330px}.sync b{font-size:14px;margin-right:6px}
 #reference{margin:12px 0;background:var(--panel);padding:13px 16px;border-radius:12px}summary{cursor:pointer;color:var(--m);font-weight:600}#reference input[type=text],textarea{font:inherit;color:inherit;background:#15151e;border:1px solid #454554;border-radius:8px;padding:10px}#query{flex:1;min-width:120px}#tabSource{width:100%;font:14px/1.45 Consolas,monospace;white-space:pre;resize:vertical;margin:10px 0}#reference a{color:var(--m)}#reference small{display:block;line-height:1.6}#refStatus{color:#d8caff;margin-top:8px}#refError{color:#ffb69c}#refError:empty,#refStatus:empty{display:none}#controls{margin-bottom:10px}#controls select{padding:7px}#controls input[type=number]{width:72px}#reference[open] summary{margin-bottom:16px}@media print{#reference{display:none}}
@@ -57,7 +57,7 @@
 <details id=artTools><summary>Find album art</summary>
 <form class=row id=artForm><input type=search id=albumQuery maxlength=220 required aria-label="Artist and song title" placeholder="Artist and song title"><button type=submit class=primary>Search Deezer</button><button type=button id=clearAlbum hidden>Restore filename and remove cover</button></form>
 <div id=albumList></div></details>
-<div class=box id=player><div class=row><button class=primary aria-label=Play id=play>▶</button><span class=mono id=now>0:00</span><input aria-label=Position id=seek type=range min=0 step=.01 value=0><span class=mono id=total></span><select id=speed aria-label=Speed><option value=".5">0.5×</option><option value=".65">0.65×</option><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select><span id=beatReadout></span><button id=metro aria-pressed=false title="Click on each beat, with an accent on beat one">Metronome off</button><label id=clickLevel hidden>Click <input type=range id=clickVol min=0 max=100 value=55 aria-label="Metronome volume"></label></div>
+<div class=box id=player><div class=row><button id=toStart aria-label="Go to start" title="Go to start · Press W to stop and rewind"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h2.5v14H3zM17 3v14L6 10z"/></svg></button><button class=primary aria-label=Play id=play>▶</button><span class=mono id=now>0:00</span><input aria-label=Position id=seek type=range min=0 step=.01 value=0><span class=mono id=total></span><select id=speed aria-label=Speed><option value=".5">0.5×</option><option value=".65">0.65×</option><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select><span id=beatReadout></span><button id=metro aria-pressed=false title="Click on each beat, with an accent on beat one">Metronome off</button><label id=clickLevel hidden>Click <input type=range id=clickVol min=0 max=100 value=55 aria-label="Metronome volume"></label></div>
 <div class=row style="margin-top:14px"><label>Bass<input id=bass type=range min=0 max=1.5 step=.01 value=1></label><label>Band<input id=band type=range min=0 max=1 step=.01 value=1></label><button id=solo>Solo bass</button><button id=mute>Mute bass</button><div class="row end"><button id=a>Set A</button><button id=b>Set B</button><button id=loop>Loop</button></div></div>
 <div class="row sync"><b>Highlight sync</b><button id=earlier title="Move highlights 25 ms earlier">− Earlier</button><input type=range id=syncRange min=-2000 max=2000 step=5 value=0 aria-label="Highlight delay in milliseconds"><button id=later title="Move highlights 25 ms later">Later +</button><output class=mono id=syncValue for=syncRange>0 ms</output><button id=resetSync>Reset</button><small>Saved per song</small></div>
 <div id=chartTools class=row hidden><label>Difficulty <select id=difficulty></select></label>
@@ -92,7 +92,7 @@
 <label>Slide in <select id=slideIn><option value=0>None</option><option value=1>Up /</option><option value=-1>Down &#92;</option></select></label>
 <label>Slide out <select id=slideOut><option value=0>None</option><option value=1>Up /</option><option value=-1>Down &#92;</option></select></label>
 <div class=row><button id=techReset>Reset</button><button id=techCancel>Cancel</button><button class=primary id=techSave>Save</button></div></dialog>
-<small id=gestures>Space to play or pause · Click anywhere in a measure to seek · Drag across the score to loop · Click Loop to turn it off</small>
+<small id=gestures>Space to play or pause · W to stop and rewind · Click anywhere in a measure to seek · Drag across the score to loop · Click Loop to turn it off</small>
 <div id=score></div></section></main>
 <script src="/config.js"></script><script src="/meter.js"></script><script src="/practice.js"></script><script src="/pdf.js"></script><script src="/companion.js"></script><script src="/artwork.js"></script><script src="/rocksmith.js"></script><script>
 const $=s=>document.getElementById(s);
@@ -379,7 +379,7 @@ async function save(channel){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([new Uint8Array(raw,0,44+n*2)],{type:'audio/wav'}));a.download=$('title').textContent+(channel?' - band.wav':' - bass.wav');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 $('saveBass').onclick=()=>save(0);$('saveBand').onclick=()=>save(1);
-function play(){setup();if(audio.paused){if(looping&&(audio.currentTime<A||audio.currentTime>=B))audio.currentTime=A;audio.play().catch(e=>$('error').textContent=e.message)}else audio.pause()}
+function play(){setup();if(audio.paused){if(looping&&(audio.currentTime<A||audio.currentTime>=B))audio.currentTime=A;audio.play().catch(e=>{if(e.name!=='AbortError')$('error').textContent=e.message})}else audio.pause()}
 $('play').onclick=play;
 audio.onratechange=()=>{oldPulse=-1};
 audio.onplay=()=>{$('play').textContent='Ⅱ';$('play').ariaLabel='Pause'};
@@ -389,6 +389,20 @@ function seekTo(t){
  if(looping&&(t<A||t>=B)){looping=false;loopUI()}
  audio.currentTime=t
 }
+function goToStart(stop=false){
+ cancelSelection();
+ if(stop){audio.pause();stopSample()}
+ stopClicks();
+ seekTo(0);
+ followedRow=null;
+ // Bring the opening measure back even when paused or Follow is off.
+ const first=rows[0]?.svg;
+ if(first){
+  const delta=first.getBoundingClientRect().top-scoreTop();
+  if(delta<0)window.scrollBy({top:delta,behavior:'instant'})
+ }
+}
+$('toStart').onclick=()=>goToStart();
 $('seek').oninput=()=>seekTo(+$('seek').value);
 function loopUI(){
  const stamp=t=>time(t)+'.'+String(Math.floor(t*100)%100).padStart(2,'0');
@@ -403,9 +417,12 @@ audio.onended=()=>{if(looping){audio.currentTime=A;audio.play()}};
 window.onkeydown=e=>{
  if(!duration||loading||$('techEditor').open||e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Escape'&&selection){cancelSelection();return}
- if(e.code!=='Space'&&e.key!==' ')return;
+ const rewind=e.key==='w'||e.key==='W';
+ if(!rewind&&e.code!=='Space'&&e.key!==' ')return;
  if(e.target.isContentEditable||e.target.closest('textarea,select,input:not([type=range]):not([type=checkbox])'))return;
- e.preventDefault();if(!e.repeat)play()
+ e.preventDefault();
+ if(e.repeat)return;
+ if(rewind)goToStart(true);else play()
 };
 $('printBtn').onclick=()=>window.print();
 const line=(x,y,X,Y,w=1)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="currentColor" stroke-width="'+w+'"/>';
@@ -671,12 +688,15 @@ let resize;window.onresize=()=>{clearTimeout(resize);resize=setTimeout(draw,160)
 let followedRow=null;
 audio.addEventListener('play',()=>{followedRow=null});
 $('follow').onchange=()=>{followedRow=null};
+function scoreTop(){
+ const player=$('player'),style=getComputedStyle(player);
+ return style.position==='sticky'?player.offsetHeight+parseFloat(style.top)+16:12
+}
 function followScore(index){
  const row=rows[index];
  if(selection||audio.paused||!$('follow').checked||row===followedRow)return;
  followedRow=row;
- const player=$('player'),style=getComputedStyle(player);
- const top=style.position==='sticky'?player.offsetHeight+parseFloat(style.top)+16:12;
+ const top=scoreTop();
  const box=row.svg.getBoundingClientRect();
  // Scroll on the second-to-last visible line. At the end only reserve
  // space for lines that actually exist.
