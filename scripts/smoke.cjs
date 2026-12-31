@@ -22,7 +22,7 @@ async function run() {
     cfg.separation.threads = 2
     fs.writeFileSync(path.join(temp,'LowKey.json'),JSON.stringify(cfg))
     proc = spawn(path.join(temp,'LowKey.exe'),['--test'],{windowsHide:true,cwd:temp})
-    proc.stderr.pipe(process.stderr)
+    proc.stderr.on('data',chunk=>{ if(/error|failed/i.test(chunk.toString())) console.error(chunk.toString().slice(-500)) })
     const url = await new Promise((resolve,reject)=>{
       timeout = setTimeout(()=>reject(Error('Startup timed out')),30000)
       let output = ''

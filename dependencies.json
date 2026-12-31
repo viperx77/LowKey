@@ -1,0 +1,38 @@
+{
+  "htdemucs.onnx": {
+    "url": "https://huggingface.co/StemSplitio/htdemucs-onnx/resolve/d54ed9eb60e258ea82131c6ee14578628816456a/htdemucs.onnx",
+    "sha256": "68d0bf16428ef66e692cdff8a9ccf28f1ef3f69440d57e58605a4cc55fcc5e74"
+  },
+  "core.onnx": {
+    "url": "https://huggingface.co/FixedSeed/lattice-audio/resolve/bc894d1c1bc216faffe84838d16c2ad85abc33e8/htdemucs.onnx",
+    "sha256": "9625346f2f6e6e1e9c99f6893a5ee5bbbd78778b9fb941b2d9bf63eca7cbee7f"
+  },
+  "onnxruntime-win-x64-gpu-cuda12-1.18.0.zip": {
+    "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.18.0/onnxruntime-win-x64-gpu-cuda12-1.18.0.zip",
+    "sha256": "b762eb8c7850bc661961e44438319137bf28d578e252c8314dc8c61563d53d26"
+  },
+  "directml.zip": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ai.directml/1.15.4/microsoft.ai.directml.1.15.4.nupkg",
+    "sha256": "4e7cb7ddce8cf837a7a75dc029209b520ca0101470fcdf275c1f49736a3615b9"
+  },
+  "demucs-license.txt": {
+    "url": "https://raw.githubusercontent.com/facebookresearch/demucs/e976d93ecc3865e5757426930257e200846a520a/LICENSE",
+    "sha256": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+  },
+  "ort-license.txt": {
+    "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/da9b5e364c465de65c49d91e696cd6485270757f/LICENSE",
+    "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+  },
+  "ort-notices.txt": {
+    "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/da9b5e364c465de65c49d91e696cd6485270757f/ThirdPartyNotices.txt",
+    "sha256": "0e07b95f3a8d6230037707c5c4a2b554d12c4cb67369669ac255635528ffcee2"
+  },
+  "vgmstream-win64.zip": {
+    "url": "https://github.com/vgmstream/vgmstream/releases/download/r2168/vgmstream-win64.zip",
+    "sha256": "692d45070852a35c1fa42726aa3c9de528e44eec925d37d99b1074256b99a229"
+  },
+  "number-prefix-license.txt": {
+    "url": "https://raw.githubusercontent.com/ogham/rust-number-prefix/eb6ebd215d50df1b199737f0356b988bebaedc84/LICENCE",
+    "sha256": "df8d11b64ecce43b1229cd72745c59513b54ba39f05e3ec7c06780617b7b1fcc"
+  }
+}

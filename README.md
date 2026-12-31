@@ -2,13 +2,23 @@
 
 LowKey is a local bass practice app built in Rust. Separate bass from a recording, follow synchronized tablature or bass-clef notation, and loop passages at a slower tempo. Saved songs reopen without repeating separation.
 
-[Practice guide with screenshots](docs/practice-guide.md) · [Build from source](#build-from-source) · [Configuration](#configuration) · [Rocksmith setup](#rocksmith-search)
+[Windows downloads](https://github.com/viperx77/LowKey/releases) · [Practice guide with screenshots](docs/practice-guide.md) · [Build from source](#build-from-source) · [Configuration](#configuration) · [Rocksmith setup](#rocksmith-search)
 
 ![LowKey showing synchronized bass clef and tablature with a highlighted practice loop](docs/images/practice.png)
 
 *An A minor scale at 0.75× speed. The shaded measure repeats while the purple highlight follows the current note.*
 
 [Download A Minor Scale.mp3](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.mp3) or open `assets/A Minor Scale.mp3` from your checkout. The 22.5-second exercise starts with four kick beats and runs through the scale twice at 96 BPM.
+
+## Windows downloads and upgrades
+
+1. From [Releases](https://github.com/viperx77/LowKey/releases), choose **LowKey-vX.Y.Z-win-x64.zip** when available. GitHub's automatic source archives require a Rust build. Compare the ZIP's SHA-256 with the attached SHA256SUMS.txt using `Get-FileHash`.
+2. Extract into a writable folder and run **LowKey.exe**. The standard ZIP contains the CPU model and DirectML. Import **assets/A Minor Scale.mp3** to try it. The binaries are unsigned.
+3. To customize settings, copy **LowKey.example.json** to **LowKey.json** once. Without a local file the same built-in defaults apply. To upgrade, close LowKey, back up your folder, and extract the standard ZIP into it. Keep your existing LowKey.json, Library and Guides. The packages omit these paths.
+4. For optional NVIDIA acceleration, extract the matching **cuda-addon.zip** into the same folder so **gpu** sits next to LowKey.exe. Install CUDA 12 and cuDNN 8 separately and configure **paths.cuda_libraries** as described under [Stem separation](#stem-separation).
+5. For optional Rocksmith playback, run `.\scripts\install-decoder.ps1` in PowerShell from the extracted folder. This downloads and checks the upstream vgmstream package. You can also install it manually as described below.
+
+See [Releasing LowKey](https://github.com/viperx77/LowKey/blob/main/RELEASING.md) for automated builds, version tags and draft releases. See [third-party notices](THIRD-PARTY.md) for dependencies.
 
 ## Build from source
 
