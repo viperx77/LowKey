@@ -3,7 +3,8 @@ param([Parameter(Mandatory)][string]$Directory,[Parameter(Mandatory)][string]$Ta
 $ErrorActionPreference = 'Stop'
 $dest = Join-Path ([IO.Path]::GetTempPath()) "LowKey release $([guid]::NewGuid())"
 $hashes = Get-Content -LiteralPath "$Directory/SHA256SUMS.txt"
-if ($hashes.Count -ne 2) { throw 'Expected two ZIP checksums' }
+$setup = "LowKey-$Tag-setup-x64.exe"
+if ($hashes.Count -ne 3 -or $hashes -notcontains "$((Get-FileHash "$Directory/$setup").Hash)  $setup") { throw 'Missing or incorrect installer checksum' }
 try {
     foreach ($part in 'win-x64','cuda-addon') {
         $name = "LowKey-$Tag-$part.zip"

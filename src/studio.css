@@ -158,3 +158,64 @@ kbd { background:#343342; border:1px solid #4d4c61; color:white; padding:3px 6px
 @media print {
  #studio .tools, #studio #controls, #studio #player, #studio .menu, #studio #artTools { display:none!important }
 }
+
+#aboutBtn { color:#cbb9ff; font-size:20px; line-height:1; background:transparent; padding:7px; border:0 }
+dialog.intro { width:min(460px,94vw); max-height:92vh; overflow:auto; color:#f4f2ff; background:#1e1e28; border:1px solid #484558; border-radius:20px; padding:clamp(18px,4vw,30px); text-align:left; box-shadow:0 26px 85px #0008 }
+.intro::backdrop { background:#080710c9; backdrop-filter:blur(6px) }
+.introTitle,.introActions,.intro label { display:flex; align-items:center; gap:12px }
+.intro h2 { margin:2px 0; font-size:23px; outline:none }
+.intro p { line-height:1.5; color:#ddd9ec }
+.intro small { display:block; line-height:1.45; color:#bab6cb }
+.intro a,.introTitle small { color:#cbb6ff }
+.intro label { margin:16px 0; flex-wrap:wrap }
+.intro select { margin-left:auto; max-width:100% }
+.intro input { accent-color:#bc9fff; margin:0 }
+.introActions { justify-content:space-between; margin-top:24px; flex-wrap:wrap }
+.intro .checks { padding:12px; border-radius:12px; background:#15151e; font-size:14px; line-height:1.5 }
+.checks div+div { margin-top:6px }
+.checks .ok { color:#91e1cc }
+#setupError { color:#ffaba6 }
+.intro [hidden] { display:none!important }
+
+#preferencesBtn { background:transparent;color:#d3c9ee;font-size:16px;padding:7px }
+#preferencesBtn span {font-size:14px}
+#preferences {width:min(800px,95vw); padding:0; background:#1b1b25; color:#f5f3ff; border:1px solid #494456; border-radius:19px; box-shadow:0 20px 80px #0009; overflow:hidden}
+#preferences[open] {display:flex;flex-direction:column;max-height:92dvh}
+#preferences::backdrop {background:#080710c4;backdrop-filter:blur(5px)}
+#preferences [hidden] {display:none!important}
+.prefsTop,#preferences footer {display:flex;align-items:center;gap:10px;padding:14px 22px;flex-wrap:wrap}
+.prefsTop {border-bottom:1px solid var(--line);justify-content:space-between}
+.prefsTop h2 {font-size:22px;margin:0}
+#prefsClose {font-size:22px;padding:3px 10px;background:none}
+.prefsGrid {display:grid;grid-template-columns:184px minmax(0,1fr);min-height:0;height:min(515px,63vh)}
+#preferences nav {display:flex;flex-direction:column;gap:5px;padding:16px 10px;background:#16161f;overflow:auto}
+#preferences nav button,#prefsReset {background:none;color:#c5c2d5;text-align:left;font-weight:500}
+#preferences nav button[aria-pressed=true] {background:#39304e;color:#decdff}
+.prefsBody {overflow:auto;padding:22px 26px;min-width:0;overscroll-behavior:contain}
+.prefsBody h3 {font-size:20px;margin:0}
+.prefsBody p {margin:6px 0 14px;color:#bfbbcd;font-size:14px;line-height:1.5}
+.prefRow {border-top:1px solid #343440; padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
+.prefRow label {font-size:14px;color:#eeeaf9}
+#preferences small {color:#b6b1c7;overflow-wrap:anywhere;line-height:1.45;grid-column:1/-1;white-space:normal}
+#preferences input:not([type=checkbox]),#preferences select {padding:8px 10px;border-radius:8px;border:1px solid #4d495d;background:#12121b;color:white;font:inherit;min-width:0}
+#preferences input[type=number] {width:90px}
+#preferences input[type=checkbox] {accent-color:#bfaaff;width:18px;height:18px}
+#preferences .prefPath {display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.prefPath>button {align-self:flex-start}
+.pathBox {display:flex;gap:6px}
+.pathBox+.pathBox {margin-top:6px}
+.pathBox input {flex:1}
+#preferences button {font-size:14px}
+#preferences footer {border-top:1px solid var(--line);padding:14px 18px}
+#preferences #prefsStatus {flex:1;color:#ead3ad;max-height:65px;overflow:auto}
+@media(max-width:680px){
+ #preferencesBtn span {display:none}
+ .prefsGrid {display:flex;flex-direction:column;height:62dvh}
+ #preferences nav {flex-direction:row;flex-wrap:wrap;flex:none;padding:7px}
+ #preferences nav button {white-space:nowrap}
+ .prefsBody {padding:16px}
+ #preferences footer {gap:5px;padding:10px}
+ #preferences #prefsStatus:not(:empty) {flex-basis:100%;order:-1}
+ #preferences button {padding:8px;font-size:13px}
+ .prefRow select {max-width:145px}
+}

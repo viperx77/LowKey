@@ -343,7 +343,7 @@ pub fn import(path: &Path, split: bool, gpu: bool) -> Result<Vec<u8>> {
         .arg(&wav)
         .arg(audio)
         .output()
-        .context("Could not run the bundled WEM decoder")?;
+        .context("Could not run the audio decoder. Open Settings > Rocksmith to install or select vgmstream.")?;
     ensure!(result.status.success(), "Could not decode this recording");
     let (mix, keep) = prepare_mix(
         &wav,

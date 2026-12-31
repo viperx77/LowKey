@@ -102,15 +102,9 @@ fn process(req: &mut Request, gpu: bool) -> Result<Vec<u8>> {
 fn cuda_stems(path: &std::path::Path) -> Result<(Vec<f32>, Vec<f32>)> {
     let settings=config::get();
     let root=&settings.paths.gpu_folder;
-    let native=std::env::var_os("LOWKEY_CUDA_LIB").or_else(|| std::env::var_os("BASSROOM_CUDA_LIB"))
-        .map(std::path::PathBuf::from).or_else(||settings.paths.cuda_libraries.clone())
-        .context("Set paths.cuda_libraries in LowKey.json for GPU separation")?;
-    ensure!(
-        native.is_absolute()
-            && native.join("cudnn64_8.dll").is_file()
-            && native.join("cublas64_12.dll").is_file(),
-        "CUDA 12 / cuDNN 8 libraries unavailable"
-    );
+    ensure!(settings.has_gpu_addon(), "Missing GPU add-on. Run setup again or extract the matching CUDA ZIP beside LowKey.exe.");
+    let native=settings.cuda_dir()
+        .context("Set paths.cuda_libraries in LowKey.json to the folder containing cudnn64_8.dll and cublas64_12.dll, then restart LowKey.")?;
     let dir = tempfile::tempdir()?;
     let output = dir.path().join("stems.f32");
     let paths = std::env::var_os("PATH").unwrap_or_default();
@@ -288,6 +282,7 @@ fn encode_track(meta: serde_json::Value, bass: &[f32], band: Vec<f32>) -> Result
 }
 mod library;
 mod config;
+mod preferences;
 mod pulse;
 mod artwork;
 mod techniques;
@@ -331,6 +326,10 @@ fn main() -> Result<()> {
             ("image/x-icon",include_bytes!("../assets/LowKey.ico").to_vec())
         } else if req.url() == "/config.js" {
             ("text/javascript; charset=utf-8",config::get().client())
+        } else if req.url() == "/preferences.js" {
+            ("text/javascript; charset=utf-8",include_bytes!("preferences.js").to_vec())
+        } else if req.url() == "/welcome.js" {
+            ("text/javascript; charset=utf-8", include_bytes!("welcome.js").to_vec())
         } else if req.url() == "/meter.js" {
             ("text/javascript; charset=utf-8", include_bytes!("meter.js").to_vec())
         } else if req.url() == "/artwork.js" {
@@ -361,7 +360,7 @@ fn main() -> Result<()> {
                 continue;
             }
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                library::route(&mut req)
+                if req.url().starts_with("/preferences/") { preferences::route(&mut req, &addr) } else if req.url()=="/first-run" { config::setup(&mut req) } else { library::route(&mut req) }
             }))
             .unwrap_or_else(|_| Err(anyhow::anyhow!("Processing failed. Try WAV or MP3.")))
             {
@@ -378,6 +377,8 @@ fn main() -> Result<()> {
         let _ = req.respond(
             Response::from_data(data)
                 .with_status_code(status)
+                .with_header(Header::from_bytes("X-Frame-Options", "DENY").unwrap())
+                .with_header(Header::from_bytes("Cross-Origin-Resource-Policy", "same-origin").unwrap())
                 .with_header(Header::from_bytes("Cache-Control", "no-store").unwrap())
                 .with_header(Header::from_bytes("Content-Type", mime).unwrap()),
         );

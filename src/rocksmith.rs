@@ -174,6 +174,7 @@ pub fn catalog() -> Result<Vec<u8>> {
         &json!({"items":index.items,"roots":roots,"packages":index.count,"skipped":index.skipped}),
     )?)
 }
+pub fn clear_registry() { FILES.lock().unwrap().clear(); }
 fn register(files: BTreeMap<String, PathBuf>, main: bool) {
     let mut registry = FILES.lock().unwrap();
     registry.retain(|id, _| id.starts_with(MAIN_PREFIX) != main);
@@ -184,7 +185,7 @@ fn register(files: BTreeMap<String, PathBuf>, main: bool) {
 pub fn folder_catalog() -> Result<Vec<u8>> {
     let root=&crate::config::get().rocksmith.songs_folder;
     let folders = fs::read_dir(root)
-        .map_err(|e| anyhow::anyhow!("Cannot open {}. Check rocksmith.songs_folder in LowKey.json and rescan. {e}",root.display()))?;
+        .map_err(|e| anyhow::anyhow!("Cannot open {}. Choose the song folder in Settings > Rocksmith and rescan. {e}",root.display()))?;
     let mut files = BTreeMap::new();
     let mut items = BTreeMap::new();
     let mut count = 0;

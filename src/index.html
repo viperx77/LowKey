@@ -39,7 +39,34 @@
 #bpm{width:96px!important}
 </style>
 <link rel=stylesheet href="/studio.css">
-<header><div class=brand><img width="38" height="38" alt="" src="/mark.png">LowKey</div><div id=engineHome><label class=end title="Applies to new stem separations only">Stem separation <select id=engine><option value=cuda>NVIDIA GPU (Auto)</option><option value=cpu>CPU</option></select></label></div><button id=back hidden>← Library</button><button id=replace hidden>＋ Import track</button><details id=importOptions class=menu hidden><summary aria-label="Import settings" title="Import settings"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M12 4v16M19 4v16M2 8h6m1 8h6m1-7h6"/></svg></summary><div class=flyout id=engineStudio></div></details></header>
+<header><div class=brand><img width="38" height="38" alt="" src="/mark.png">LowKey</div><div id=engineHome><label class=end title="Applies to new stem separations only">Stem separation <select id=engine><option value=cuda>NVIDIA GPU (Auto)</option><option value=cpu>CPU</option></select></label></div><button id=back hidden>← Library</button><button id=replace hidden>＋ Import track</button><details id=importOptions class=menu hidden><summary aria-label="Import settings" title="Import settings"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M12 4v16M19 4v16M2 8h6m1 8h6m1-7h6"/></svg></summary><div class=flyout id=engineStudio></div></details><button id="preferencesBtn" title="Settings" aria-label="Settings">⚙ <span>Settings</span></button><button id="aboutBtn" title="About LowKey" aria-label="About LowKey">ⓘ</button></header>
+<dialog class="intro" id="aboutDialog" aria-labelledby="aboutHeading">
+ <div class="introTitle"><img src="/mark.png" width="46" alt=""><div><h2 id="aboutHeading">About LowKey</h2><small id="buildVersion"></small></div></div>
+ <p>Separate the bass, read the score and practice at your own pace.</p>
+ <div id="components"></div>
+ <p><a href="https://github.com/viperx77/LowKey" target="_blank" rel="noopener noreferrer">Project &amp; documentation ↗</a> · MIT license</p>
+ <small id="upgradeStatus" role="status">Checks GitHub for public releases on request.</small>
+ <a hidden id="releaseLink" href="https://github.com/viperx77/LowKey/releases/latest" target="_blank" rel="noopener noreferrer">View release ↗</a>
+ <div class="introActions"><button id="checkUpdate" class="primary">Check for updates</button><button id="closeAbout">Close</button></div>
+</dialog>
+<dialog class="intro" id="wizard" aria-labelledby="setupHeading">
+ <div class="introTitle"><img src="/mark.png" width="46" alt=""><div><small id="stepNumber"></small><h2 id="setupHeading" tabindex="-1"></h2></div></div>
+ <section id="deviceStep">
+ <p>LowKey saves your songs and scores on this computer. Choose how to separate the bass on new imports.</p>
+ <div id="setupChecks"></div>
+ <label>Stem separation <select id="initialEngine"><option value="cpu">CPU</option><option value="cuda">Try NVIDIA GPU, then CPU</option></select></label>
+ </section>
+ <section id="practiceStep" hidden>
+ <p>Set your starting preferences. You can change these while practicing.</p>
+ <label>Score <select id="initialView"><option value="tab">Tab only</option><option value="staff">Bass clef</option><option value="both">Tab and bass clef</option></select></label>
+ <label><input type="checkbox" id="initialClick"> Metronome</label>
+ <label><input type="checkbox" id="initialCount"> One-bar count-in</label>
+ <label><input type="checkbox" id="initialArt"> Find album artwork automatically</label>
+ <small>When enabled, LowKey sends the artist and title inferred from the filename to Deezer. Audio stays local.</small>
+ </section>
+ <small id="setupError" role="alert"></small>
+ <div class="introActions"><button id="setupBack">Back</button><button class="primary" id="setupNext">Next</button></div>
+</dialog>
 <main><input type=file id=file hidden accept=".mp3,.wav,.flac,.m4a,.ogg,.aac,.aiff"><p id=error role=alert></p>
 <div id=artPref><label><input type=checkbox id=autoArt> Find album art when importing audio</label> <small>Searches Deezer using the filename’s artist and title. Audio stays on this computer.</small></div>
 <div id=rsBrowse><details id=rsPanel><summary>Rocksmith · Search local songs and bass references</summary>
@@ -281,6 +308,7 @@ function renderCatalog(){
  $('back').hidden=loading||!duration;
  const active=!!duration&&!loading;
  document.body.classList.toggle('practicing',active);
+ $('preferencesBtn').hidden=loading||active;
  $('importOptions').hidden=!active;
  const home=$(active?'engineStudio':'engineHome');
  if(!home.contains(engine))home.append(engine.parentElement);
@@ -557,6 +585,7 @@ $('b').onclick=()=>{B=audio.currentTime||duration;if(B<=A+.1)A=0;loopUI()};
 $('loop').onclick=()=>{looping=!looping;if(looping)audio.currentTime=A;loopUI()};
 audio.onended=()=>{if(looping){audio.currentTime=A;audio.play()}};
 window.onkeydown=e=>{
+ if(document.querySelector('#preferences[open]')||$('wizard').open||$('aboutDialog').open)return;
  if(e.key==='Escape'&&!$('techEditor').open&&!selection&&!countIn){closeTools();return}
  if(!duration||loading||$('techEditor').open||e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Escape'&&countIn){cancelCountIn();return}
@@ -866,4 +895,4 @@ function tick(){
  let next=events[lo],end=next&&next.row===ev.row?next.x:row.right+10;
  row.cursor.setAttribute('transform','translate('+(ev.x-10+Math.max(0,Math.min(1,(t-ev.t)/Math.max(.00001,ev.until-ev.t)))*(end-ev.x))+',0)');
 }tick();
-</script></html>
+</script><script src="/welcome.js"></script><script src="/preferences.js"></script></html>

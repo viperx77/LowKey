@@ -1,6 +1,9 @@
 #Requires -Version 7.2
 [CmdletBinding()]
-param([string]$Tag)
+param([string]$Tag,[ValidateSet('unsigned','development','trusted')][string]$Signing='unsigned')
+$pfx = $env:LOWKEY_PFX_BASE64
+$password = $env:LOWKEY_PFX_PASSWORD
+$env:LOWKEY_PFX_BASE64 = $env:LOWKEY_PFX_PASSWORD = $null
 $ErrorActionPreference = 'Stop'
 Push-Location "$PSScriptRoot/.."
 try {
@@ -17,10 +20,12 @@ try {
     $stage = "$work/stage-$([guid]::NewGuid())"
     $app = "$stage/standard"
     $gpu = "$stage/addon/gpu"
-    $out = "$work/$Tag"
+    $out = if ($Signing -eq 'development') { "$work/dev-$Tag" } else { "$work/$Tag" }
     New-Item -ItemType Directory -Force -Path $out,"$app/assets","$app/docs/images","$app/licenses/directml","$app/scripts","$gpu/licenses" | Out-Null
     Copy-Item target/release/lowkey.exe "$app/LowKey.exe"
     Copy-Item "$cache/htdemucs.onnx",LICENSE,README.md,THIRD-PARTY.md,LowKey.example.json,dependencies.json,CHANGELOG.md -Destination $app
+    $readme = (Get-Content "$app/README.md" -Raw).Replace('(OFL.txt)','(licenses/OFL.txt)').Replace('(pdfjs/LICENSE)','(licenses/pdfjs.txt)').Replace('(gpu/vendor/',"(https://github.com/viperx77/LowKey/blob/$Tag/gpu/vendor/")
+    Set-Content -Path "$app/README.md" -Value $readme -Encoding utf8
     Copy-Item 'assets/A Minor Scale.mp3' "$app/assets/"
     Copy-Item docs/practice-guide.md "$app/docs/"
     foreach ($pic in 'import','settings','library','practice','tab','technique') { Copy-Item "docs/images/$pic.png" "$app/docs/images/" }
@@ -41,7 +46,12 @@ try {
     if ($LASTEXITCODE) { throw 'CUDA runtime extraction failed' }
     Copy-Item gpu/target/release/lowkey-cuda.exe,"$cache/core.onnx","$stage/$ort/lib/*.dll" $gpu
     Copy-Item "$stage/$ort/LICENSE","$stage/$ort/ThirdPartyNotices.txt","$cache/demucs-license.txt" "$gpu/licenses/"
-    $results = @()
+    $env:LOWKEY_PFX_BASE64 = $pfx
+    $env:LOWKEY_PFX_PASSWORD = $password
+    try { & ./scripts/sign-package.ps1 -Stage $stage -Tag $Tag -Mode $Signing }
+    finally { $env:LOWKEY_PFX_BASE64 = $env:LOWKEY_PFX_PASSWORD = $null }
+    $setup = "LowKey-$Tag-setup-x64.exe"
+    $results = @("$((Get-FileHash "$stage/$setup").Hash.ToLowerInvariant())  $setup")
     foreach ($part in 'win-x64','cuda-addon') {
         $src = if ($part -eq 'win-x64') { $app } else { "$stage/addon" }
         $name = "LowKey-$Tag-$part.zip"
@@ -51,7 +61,7 @@ try {
     }
     $results | Set-Content "$stage/SHA256SUMS.txt" -Encoding ascii
     & ./scripts/test-release.ps1 -Directory $stage -Tag $Tag
-    foreach ($name in "LowKey-$Tag-win-x64.zip","LowKey-$Tag-cuda-addon.zip",'SHA256SUMS.txt') {
+    foreach ($name in $setup,"LowKey-$Tag-win-x64.zip","LowKey-$Tag-cuda-addon.zip",'SHA256SUMS.txt') {
         Move-Item -LiteralPath "$stage/$name" -Destination "$out/$name" -Force
     }
     # Remove only the unique staging directory created for this invocation.

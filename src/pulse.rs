@@ -7,11 +7,6 @@ const FPS: f64 = 44100. / HOP as f64;
 
 pub fn cached(track: &Path, bytes: &[u8]) -> Value {
     let cache = track.with_extension("pulse1");
-    if let Ok(data) = fs::read(&cache) {
-        if let Ok(v) = serde_json::from_slice(&data) {
-            return v;
-        }
-    }
     let Some(h) = bytes.get(..4) else {
         return Value::Null;
     };
@@ -19,11 +14,46 @@ pub fn cached(track: &Path, bytes: &[u8]) -> Value {
     let Some(raw) = bytes.get(start + 44..) else {
         return Value::Null;
     };
-    let result = estimate(raw);
+    // Reuse existing estimates without re-separating the audio.
+    let duration = raw.len() as f64 / (4. * 44100.);
+    if let Ok(data) = fs::read(&cache) {
+        if let Ok(mut result) = serde_json::from_slice::<Value>(&data) {
+            align_boundaries(&mut result, duration);
+            return result;
+        }
+    }
+    let mut result = estimate(raw);
+    align_boundaries(&mut result, duration);
     if let Ok(data) = serde_json::to_vec(&result) {
         let _ = crate::library::store(&cache, &data);
     }
     result
+}
+
+fn align_boundaries(pulse: &mut Value, duration: f64) {
+    // An even kick pattern can give another beat a tiny advantage over beat
+    // one. Prefer a pulse at the recording boundary when accent evidence is weak.
+    if pulse["uncertain"] == true
+        && pulse["beats"][0]
+            .as_f64()
+            .is_some_and(|t| (0.0..=0.05).contains(&t))
+    {
+        pulse["first"] = json!(0);
+    }
+    // The tracker can extrapolate a pulse into the last few frames. Treat
+    // that as the end of the bar rather than starting a new measure and click.
+    if let Some(last) = pulse
+        .get_mut("beats")
+        .and_then(Value::as_array_mut)
+        .and_then(|b| b.last_mut())
+    {
+        if last
+            .as_f64()
+            .is_some_and(|t| (0.0..=0.025).contains(&(duration - t)))
+        {
+            *last = json!(duration);
+        }
+    }
 }
 
 fn estimate(raw: &[u8]) -> Value {
@@ -221,6 +251,20 @@ fn track(env: &[f64], low: &[f64]) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn ambiguous_opening_and_pickups() {
+        let mut sample = json!({"uncertain":true,"first":3,"beats":[0.,0.625,1.25,1.875,2.484]});
+        align_boundaries(&mut sample, 2.5);
+        assert_eq!(sample["first"], 0);
+        assert_eq!(sample["beats"][4], 2.5);
+        for (uncertain, at) in [(false, 0.), (true, 0.23)] {
+            let mut pickup = json!({"uncertain":uncertain,"first":3,"beats":[at,0.75,1.25,1.875]});
+            align_boundaries(&mut pickup, 2.5);
+            assert_eq!(pickup["first"], 3);
+        }
+        align_boundaries(&mut Value::Null, 2.5);
+    }
+
     #[test]
     fn synthetic() {
         for (bpm, meter) in [(120., 4), (97.5, 3), (145., 4), (82., 5), (110., 7)] {

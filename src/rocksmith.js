@@ -123,6 +123,7 @@ function mountRock(inSong){
  loadResults()
 }
 function rockSetup(){
+ $('rsPanel').hidden=!lowkeyConfig.rocksmithEnabled;
  loadResults();
  $('rsPanel').ontoggle=()=>{if($('rsPanel').open){if(rockIndex)renderRock();else scanRock()}else stopSample()};
  $('rsScan').onclick=scanRock;

@@ -12,11 +12,19 @@ LowKey is a local bass practice app built in Rust. Separate bass from a recordin
 
 ## Windows downloads and upgrades
 
+**Installer** — Download **LowKey-vX.Y.Z-setup-x64.exe** from [Releases](https://github.com/viperx77/LowKey/releases). Compare its SHA-256 with SHA256SUMS.txt before running. Setup installs for your Windows account in `%LOCALAPPDATA%\Programs\LowKey` by default. It checks the Visual C++ x64 runtime and offers the Microsoft download if required. Run the downloaded runtime installer, then retry setup. The CPU model and DirectML are included. Setup includes the GPU add-on automatically when it finds the NVIDIA driver. CUDA 12 and cuDNN 8 are separate prerequisites. Open About for diagnostics.
+
+On first launch, choose CPU or NVIDIA processing, then your score view, metronome, count-in and album artwork preferences. **Skip for now** leaves the wizard available on the next launch. Existing LowKey.json files skip setup. Choose **ⓘ About LowKey** in the header to see the version, inspect components and **Check for updates**. Only this button contacts GitHub for release information. It opens a link for manual download when a newer stable version exists.
+
+Close LowKey before installing an upgrade in the same directory. Uninstalling from Windows Settings leaves your library and configuration in place. A new installation in another directory starts with its own library. Back up your portable folder before migrating. Development signatures are untrusted. Check the release notes for signing status.
+
+**Portable ZIP**
+
 1. From [Releases](https://github.com/viperx77/LowKey/releases), choose **LowKey-vX.Y.Z-win-x64.zip** when available. GitHub's automatic source archives require a Rust build. Compare the ZIP's SHA-256 with the attached SHA256SUMS.txt using `Get-FileHash`.
-2. Extract into a writable folder and run **LowKey.exe**. The standard ZIP contains the CPU model and DirectML. Import **assets/A Minor Scale.mp3** to try it. The binaries are unsigned.
-3. To customize settings, copy **LowKey.example.json** to **LowKey.json** once. Without a local file the same built-in defaults apply. To upgrade, close LowKey, back up your folder, and extract the standard ZIP into it. Keep your existing LowKey.json, Library and Guides. The packages omit these paths.
+2. Extract into a writable folder and run **LowKey.exe**. The standard ZIP contains the CPU model and DirectML. Import **assets/A Minor Scale.mp3** to try it.
+3. Choose **Settings** in the library to customize LowKey. To upgrade, close LowKey, back up your folder, and extract the standard ZIP into it. Keep your existing LowKey.json, Library and Guides. The packages omit these paths.
 4. For optional NVIDIA acceleration, extract the matching **cuda-addon.zip** into the same folder so **gpu** sits next to LowKey.exe. Install CUDA 12 and cuDNN 8 separately and configure **paths.cuda_libraries** as described under [Stem separation](#stem-separation).
-5. For optional Rocksmith playback, run `.\scripts\install-decoder.ps1` in PowerShell from the extracted folder. This downloads and checks the upstream vgmstream package. You can also install it manually as described below.
+5. For optional Rocksmith playback, open **Settings → Rocksmith → Install audio decoder**.
 
 See [Releasing LowKey](https://github.com/viperx77/LowKey/blob/main/RELEASING.md) for automated builds, version tags and draft releases. See [third-party notices](THIRD-PARTY.md) for dependencies.
 
@@ -28,7 +36,6 @@ Install stable Rust for Windows x64 (MSVC), Visual Studio C++ Build Tools and th
 cargo build --release --locked
 Copy-Item target/release/lowkey.exe LowKey.exe
 Copy-Item target/release/DirectML.dll .
-if (!(Test-Path LowKey.json)) { Copy-Item LowKey.example.json LowKey.json }
 ```
 
 - **Audio separation** requires [HTDemucs ONNX](https://huggingface.co/StemSplitio/htdemucs-onnx). Place `htdemucs.onnx` beside LowKey.exe. Check its SHA-256 with `Get-FileHash .\htdemucs.onnx` against the value in [Local operation and source](#local-operation-and-source).
@@ -51,7 +58,7 @@ cargo build --release --locked --manifest-path gpu/Cargo.toml
 
 Double-click **LowKey.exe**. Keep DirectML.dll and htdemucs.onnx beside it. Your default browser opens a local page. If it doesn't open, copy the address from the console into Chrome or Edge. Close the console to shut down the app.
 
-1. Click **Choose audio file** and open `assets/A Minor Scale.mp3`, or drop your own recording onto the page. Separation defaults to NVIDIA GPU (Auto) with CPU fallback. The default file size limit is 150 MB. Very long files can exhaust memory.
+1. Click **Choose audio file** and open `assets/A Minor Scale.mp3`, or drop your own recording onto the page. Setup suggests CPU unless NVIDIA components are detected. GPU mode falls back to CPU. The default file size limit is 150 MB. Very long files can exhaust memory.
 2. Press **Space** or click **Play** to start or pause. Press **W** to stop and return to 0:00. The **Go to start** button to the left of Play jumps to 0:00 and keeps playing if playback is active. Use Solo bass to study the line, or Mute bass to play with the other instruments. Open **Mix** to adjust the bass, band and click volumes. Use the speed menu to slow down. Click anywhere in a measure to jump to that time.
 3. Drag across the score in either direction, including across rows, to set A and B and enable Loop. The purple band stays visible while the passage repeats. If paused, press Space to start. Press Escape during a drag to cancel. You can also set A and B with the buttons. Click Loop to toggle the selection off or back on. Seeking outside the selection turns looping off.
 4. For a bar of clicks before playback, check **[1-bar count-in](#one-bar-count-in)** in the player. Check the time signature and beat counter beside the metronome. Open **Timing** and use **Beat 1 here** at a downbeat to align the bar lines. Speed changes playback.
@@ -103,7 +110,11 @@ PDF rendering uses Mozilla PDF.js 5.4.624 bundled locally under the Apache 2.0 l
 
 ## Configuration
 
-Copy [LowKey.example.json](LowKey.example.json) to `LowKey.json` if needed. Open `LowKey.json` in Notepad, save your changes, then close the LowKey console and reopen **LowKey.exe**. Refreshing the browser alone won't reload the file. Use forward slashes in Windows paths, for example `"songs_folder": "Rocksmith"`. Relative paths start beside LowKey.exe except for `gpu_model`, which starts in `gpu_folder`.
+Open **Settings** in the library. All options are editable here. **Save changes** refreshes the library and applies the changes immediately, except for startup options. **Reset section** restores the defaults for the selected category. Cancel discards unsaved edits. Switching libraries leaves your music in the original folder. Saved songs retain their own practice preferences.
+
+Use **Browse** to select local folders or files, or type a path. Relative paths start beside LowKey.exe except the GPU model, which starts in the GPU add-on folder. Windows asks for confirmation before changing executable and library loading locations. Only select locations you trust.
+
+LowKey stores settings in `LowKey.json`. [LowKey.example.json](LowKey.example.json) lists the defaults. If you edit the file outside LowKey, restart the application.
 
 - **rocksmith** — Set `songs_folder` to the parent folder containing your **decrypted and unpacked** Rocksmith songs. Use `reference_folders` for additional locations to search while practicing. Set `scan_depth` to a value from 1 to 64. Changing the path of a chart can affect how LowKey recognizes it.
 - **paths** — Choose the library, guides, decoder, models, GPU worker folder and CUDA libraries. Changing `library` selects another catalog. It does not move the existing songs. Use trusted locations for executables and DLLs.
@@ -120,7 +131,7 @@ If the bass stem is unusually quiet, LowKey can retry with the left and right ch
 
 Choose **Stem separation** in the library or open the sliders icon beside **Import track** in the player. The selection applies to new audio imports and **Import with stems**. Select **CPU** to leave the GPU free. **NVIDIA GPU (Auto)** starts a separate Rust worker and retries on CPU if the worker fails. The player summary shows the engine used. Existing songs open from the library without reprocessing. Decoding, spectral transforms, score analysis and playback still use the CPU.
 
-The CUDA worker loads NVIDIA CUDA 12 and cuDNN 8 DLLs using `paths.cuda_libraries`. LOWKEY_CUDA_LIB or the older BASSROOM_CUDA_LIB environment variable overrides that path. Without the libraries, the app falls back to CPU.
+If no explicit location is configured, LowKey checks the bin folders under CUDA_PATH and CUDA_PATH_V12_* for both cublas64_12.dll and cudnn64_8.dll. Choose their shared directory in **Settings → Separation → CUDA libraries**. The CUDA worker loads NVIDIA CUDA 12 and cuDNN 8 DLLs using `paths.cuda_libraries`. LOWKEY_CUDA_LIB or the older BASSROOM_CUDA_LIB environment variable overrides that path. Without the libraries, the app falls back to CPU.
 
 The worker has its own Cargo project under gpu. Build with `cargo build --release --locked` from that folder and place `gpu/target/release/lowkey-cuda.exe`, `core.onnx` and the CUDA runtime package’s `onnxruntime*.dll` files together in `gpu/`. The bundled charon-audio source adds a CUDA provider, limits its memory arena to 4 GiB, and loads ONNX Runtime dynamically. License files are included. The [CUDA runtime package](https://github.com/microsoft/onnxruntime/releases/tag/v1.18.0) is the Microsoft Windows x64 CUDA 12 build. The [split HTDemucs model](https://huggingface.co/FixedSeed/lattice-audio) has SHA-256 9625346f2f6e6e1e9c99f6893a5ee5bbbd78778b9fb941b2d9bf63eca7cbee7f.
 
@@ -128,7 +139,9 @@ The worker has its own Cargo project under gpu. Build with `cargo build --releas
 
 **Before importing a song, you must decrypt and unpack its Rocksmith `.psarc` archive.** LowKey does not decrypt archives. An encrypted package may appear in reference searches by filename, but LowKey cannot use its chart or audio directly.
 
-Keep each song’s folder structure intact. For example, if a song is in `Rocksmith/2minutes_p`, set `rocksmith.songs_folder` to `Rocksmith`. Restart LowKey after changing the setting. If you only added songs to the existing folder, select **Rescan**.
+In the library, open **Settings → Rocksmith**. Turn on **Enable Rocksmith search and import**, click **Browse** beside **Song root folder**, and choose the parent of your unpacked songs. Add any extra reference folders for practice searches. For audio, choose **Install audio decoder** to download and verify vgmstream from GitHub, or browse to an existing vgmstream-cli.exe. Select **Save changes**. Turning off Rocksmith hides the search and prevents new imports while keeping saved songs.
+
+Keep each song’s folder structure intact. For example, if a song is in `Rocksmith/2minutes_p`, set `rocksmith.songs_folder` to `Rocksmith`. Select **Save changes**. If you only added songs to the existing folder, select **Rescan**.
 
 On the main page, expand **Rocksmith** to browse the configured `rocksmith.songs_folder`. Search by folder name, artist, title or chart filename. Each chart in a multi-song folder has its own result. Folders with no usable bass chart remain visible. **Show all folders** clears the search and **Rescan** picks up changes. Inside a practice song the broader reference search is still available.
 

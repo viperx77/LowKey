@@ -54,3 +54,8 @@ node_modules/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Signing material
+*.pfx
+*.p12
+*.pvk

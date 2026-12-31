@@ -4,7 +4,11 @@
 
 [Download A Minor Scale.mp3](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.mp3) or use `assets/A Minor Scale.mp3` from the repository. Count four quarter-note kicks before playing. The bass enters at 0:02.5 and plays the A natural minor scale up and down twice at 96 BPM in 4/4. The kick continues on every beat for the full 22.5 seconds.
 
-To match the screenshots, pause at 0:00, open **Timing**, choose **4/4**, set **BPM** to **96**, and click **Beat 1 here**. The bass rests for the entire first measure.
+The first four kicks count 1, 2, 3, 4. The bass enters on beat 1 of measure two. If an older manual setting changes the count, open **Timing** and choose **Reset beats**.
+
+## Set your preferences
+
+Open **Settings** in the library to change practice defaults, audio processing, folders, import limits and startup behavior. Under **Rocksmith**, enable search and choose the parent folder containing your decrypted and unpacked songs. Select **Install audio decoder** for audio playback, or browse to an existing vgmstream CLI. Click **Save changes** and expand Rocksmith in the library to search.
 
 ## 1. Import a recording
 

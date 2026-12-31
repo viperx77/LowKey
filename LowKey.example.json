@@ -1,5 +1,6 @@
 {
   "rocksmith": {
+    "enabled": true,
     "songs_folder": "Rocksmith",
     "reference_folders": [
       "References"

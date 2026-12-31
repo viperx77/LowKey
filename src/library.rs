@@ -46,6 +46,9 @@ fn list(dir: &Path) -> Result<Vec<Value>> {
     Ok(entries)
 }
 pub fn route(req: &mut Request) -> Result<Vec<u8>> {
+    if req.url().starts_with("/rs-") || req.url().starts_with("/rocksmith") {
+        ensure!(crate::config::get().rocksmith.enabled,"Enable Rocksmith in Settings first.");
+    }
     if matches!(req.url(),"/rs-art"|"/rs-preview") {
         let (p,_) = crate::rocksmith::selection(req)?;
         return if req.url()=="/rs-art"{crate::sng::companion::artwork(&p)}else{crate::sng::companion::preview(&p)}

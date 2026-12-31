@@ -1,14 +1,14 @@
-//! Read the user's JSON once at startup. Relative locations are based on LowKey.exe.
+//! Read and validate the user's JSON. Relative locations are based on LowKey.exe.
 use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
 use std::{
     fs,
     path::{Path, PathBuf},
-    sync::OnceLock,
+    sync::{Arc, OnceLock, RwLock},
 };
 
-static CONFIG: OnceLock<Config> = OnceLock::new();
-#[derive(Debug, Default, Deserialize)]
+static CONFIG: OnceLock<RwLock<Arc<Config>>> = OnceLock::new();
+#[derive(Debug, Default, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Config {
     pub rocksmith: Rocksmith,
@@ -18,9 +18,10 @@ pub struct Config {
     pub practice: Practice,
     pub startup: Startup,
 }
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Rocksmith {
+    pub enabled: bool,
     pub songs_folder: PathBuf,
     pub reference_folders: Vec<PathBuf>,
     pub scan_depth: usize,
@@ -28,6 +29,7 @@ pub struct Rocksmith {
 impl Default for Rocksmith {
     fn default() -> Self {
         Self {
+            enabled: true,
             songs_folder: "Rocksmith".into(),
             reference_folders: vec!["References".into()],
             scan_depth: 16,
@@ -35,7 +37,7 @@ impl Default for Rocksmith {
     }
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Paths {
     pub library: PathBuf,
@@ -59,7 +61,7 @@ impl Default for Paths {
         }
     }
 }
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Separation {
     pub engine: String,
@@ -120,7 +122,7 @@ impl Default for Practice {
         }
     }
 }
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Startup {
     pub port: u16,
@@ -147,7 +149,7 @@ fn resolve(base: &Path, p: &Path) -> Result<PathBuf> {
     Ok(result)
 }
 impl Config {
-    fn parse(base: &Path, data: &str) -> Result<Self> {
+    pub fn parse(base: &Path, data: &str) -> Result<Self> {
         let mut c: Self = serde_json::from_str(data.trim_start_matches('\u{feff}'))?;
         let r = &mut c.rocksmith;
         r.songs_folder = resolve(base, &r.songs_folder)?;
@@ -219,7 +221,10 @@ impl Config {
         let data = match fs::read_to_string(&file) {
             Ok(data) => data,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-                eprintln!("{} missing. Using portable defaults.", file.display());
+                eprintln!(
+                    "{} not created yet. Choose preferences in the setup wizard.",
+                    file.display()
+                );
                 "{}".into()
             }
             Err(e) => return Err(e.into()),
@@ -227,23 +232,32 @@ impl Config {
         Self::parse(base, &data).with_context(|| format!("Check {}", file.display()))
     }
     pub fn client(&self) -> Vec<u8> {
-        let ui = serde_json::json!({"version":env!("CARGO_PKG_VERSION"),"rocksmith":self.rocksmith.songs_folder,"engine":self.separation.engine,
-       "practice":self.practice,"imports":self.imports});
+        let ui = serde_json::json!({"version":env!("CARGO_PKG_VERSION"),"rocksmithEnabled":self.rocksmith.enabled,"rocksmith":self.rocksmith.songs_folder,"engine":self.separation.engine,
+       "practice":self.practice,"imports":self.imports,
+       "firstRun":!Path::new("LowKey.json").exists(), "hardware":self.hardware()});
         format!("const lowkeyConfig={ui};").into_bytes()
     }
 }
 pub fn init() -> Result<()> {
     let c = Config::load(&std::env::current_dir()?)?;
     CONFIG
-        .set(c)
+        .set(RwLock::new(Arc::new(c)))
         .map_err(|_| anyhow::anyhow!("Configuration already loaded"))
 }
-pub fn get() -> &'static Config {
-    CONFIG.get_or_init(|| {
-        Config::load(&std::env::current_dir().unwrap()).expect("LowKey configuration")
-    })
+pub fn get() -> Arc<Config> {
+    CONFIG
+        .get_or_init(|| {
+            RwLock::new(Arc::new(
+                Config::load(&std::env::current_dir().unwrap()).expect("LowKey configuration"),
+            ))
+        })
+        .read()
+        .unwrap()
+        .clone()
 }
-
+pub fn apply(c: Config) {
+    *CONFIG.get().unwrap().write().unwrap() = Arc::new(c);
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -276,4 +290,126 @@ mod tests {
             assert!(Config::parse(&root, text).is_err());
         }
     }
+}
+
+fn has_cuda_libraries(dir: &Path) -> bool {
+    dir.is_absolute()
+        && ["cudnn64_8.dll", "cublas64_12.dll"]
+            .iter()
+            .all(|name| dir.join(name).is_file())
+}
+
+impl Config {
+    pub fn cuda_dir(&self) -> Option<PathBuf> {
+        let configured = std::env::var_os("LOWKEY_CUDA_LIB")
+            .or_else(|| std::env::var_os("BASSROOM_CUDA_LIB"))
+            .map(PathBuf::from)
+            .or_else(|| self.paths.cuda_libraries.clone());
+        if let Some(dir) = configured {
+            return has_cuda_libraries(&dir).then_some(dir);
+        }
+        // CUDA_PATH may point to an older toolkit on a multi-version machine.
+        let mut versions: Vec<_> = std::env::vars_os()
+            .filter_map(|(key, val)| {
+                let minor = key
+                    .to_str()?
+                    .to_ascii_uppercase()
+                    .strip_prefix("CUDA_PATH_V12_")?
+                    .parse::<u16>()
+                    .ok()?;
+                Some((minor, PathBuf::from(val)))
+            })
+            .collect();
+        versions.sort_by_key(|(minor, _)| std::cmp::Reverse(*minor));
+        std::env::var_os("CUDA_PATH")
+            .map(PathBuf::from)
+            .into_iter()
+            .chain(versions.into_iter().map(|(_, path)| path))
+            .map(|dir| dir.join("bin"))
+            .find(|dir| has_cuda_libraries(dir))
+    }
+    pub fn has_gpu_addon(&self) -> bool {
+        let paths = &self.paths;
+        paths.gpu_model.is_file()
+            && [
+                "lowkey-cuda.exe",
+                "onnxruntime.dll",
+                "onnxruntime_providers_cuda.dll",
+                "onnxruntime_providers_shared.dll",
+            ]
+            .iter()
+            .all(|name| paths.gpu_folder.join(name).is_file())
+    }
+    fn hardware(&self) -> serde_json::Value {
+        let paths = &self.paths;
+        let app = std::env::current_dir().unwrap_or_default();
+        let system =
+            PathBuf::from(std::env::var_os("SystemRoot").unwrap_or_default()).join("System32");
+        let cuda = self.cuda_dir().is_some();
+        let addon = self.has_gpu_addon();
+        serde_json::json!({
+            "model":paths.cpu_model.is_file(), "directml":app.join("DirectML.dll").is_file(),
+            "driver":system.join("nvcuda.dll").is_file(),"cuda":cuda,"addon":addon,
+            "decoder":paths.decoder.is_file(), "curl":system.join("curl.exe").is_file()
+        })
+    }
+}
+
+// First run can set preferences only. Never accept executable or DLL locations from a browser.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Choices {
+    view: String,
+    engine: String,
+    count_in: bool,
+    metronome: bool,
+    find_album_art: bool,
+}
+
+fn create_settings(base: &Path, choices: Choices) -> Result<Config> {
+    use std::io::Write;
+    let data = serde_json::json!({
+        "practice":{"view":choices.view,"metronome":choices.metronome,"count_in":choices.count_in},
+        "separation":{"engine":choices.engine},
+        "imports":{"find_album_art":choices.find_album_art}
+    });
+    let text = serde_json::to_string_pretty(&data)?;
+    let settings = Config::parse(base, &text)?;
+    let mut temp = tempfile::NamedTempFile::new_in(base)?;
+    temp.write_all(text.as_bytes())?;
+    temp.as_file().sync_all()?;
+    temp.persist_noclobber(base.join("LowKey.json")).context("Could not create LowKey.json. Check folder permissions or restart if the file already exists.")?;
+    Ok(settings)
+}
+
+pub fn setup(req: &mut tiny_http::Request) -> Result<Vec<u8>> {
+    use std::io::Read;
+    ensure!(
+        !Path::new("LowKey.json").exists(),
+        "Already configured. Restart LowKey."
+    );
+    let mut bytes = Vec::new();
+    req.as_reader().take(2049).read_to_end(&mut bytes)?;
+    ensure!(bytes.len() <= 2048, "Setup request too large");
+    let settings = create_settings(&std::env::current_dir()?, serde_json::from_slice(&bytes)?)?;
+    apply(settings);
+    Ok(b"{}".to_vec())
+}
+
+#[test]
+fn first_run_validation_and_preservation() {
+    let dir = tempfile::tempdir().unwrap();
+    let choices = |v: &str| Choices {
+        view: v.into(),
+        engine: "cpu".into(),
+        count_in: true,
+        metronome: false,
+        find_album_art: false,
+    };
+    assert!(create_settings(dir.path(), choices("invalid")).is_err());
+    create_settings(dir.path(), choices("both")).unwrap();
+    assert!(create_settings(dir.path(), choices("tab")).is_err());
+    let saved = Config::load(dir.path()).unwrap();
+    assert_eq!(saved.practice.view, "both");
+    assert!(saved.practice.count_in && !saved.imports.find_album_art);
 }
