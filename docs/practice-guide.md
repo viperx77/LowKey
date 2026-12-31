@@ -8,7 +8,7 @@ To match the screenshots, pause at 0:00, choose **4/4**, set **BPM** to **96**, 
 
 ## 1. Import a recording
 
-Start **LowKey.exe** and leave the console open. Click **Choose audio file** or drop an MP3, WAV or FLAC onto the page. If you already have saved songs, use **Import track**.
+Start **LowKey.exe** and leave the console open. Click **Choose audio file** (or **Import track** if you have saved songs) and select `A Minor Scale.mp3`. You can also drag the MP3 onto the page.
 
 ![LowKey start screen with the audio file picker and stem separation menu](images/import.png)
 
@@ -51,11 +51,11 @@ Choose **Save** to keep the edit or **Cancel** to leave the note alone. For more
 
 ## 5. Return to a song
 
-Choose **Library**. Search by name and click **Practice** to reopen the saved audio and score without separating the track again.
+Choose **Library**. Search for **A Minor Scale** and click **Practice** to reopen the saved audio and score without separating the track again.
 
-![Practice library with three example exercises, a search box and a Practice button for each saved entry](images/library.png)
+![Practice library filtered to A Minor Scale, with the Practice button on the right](images/library.png)
 
-Use **Bass WAV** or **Band WAV** in the player to export a stem. **Print score** uses the notation view you selected.
+The sample stays in MP3 format. The **Bass WAV** and **Band WAV** buttons export separate audio files for the bass and backing track. **Print score** uses the notation view you selected.
 
 ## Fix timing
 

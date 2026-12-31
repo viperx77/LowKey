@@ -8,7 +8,7 @@ LowKey is a local bass practice app built in Rust. Separate bass from a recordin
 
 *An A minor scale at 0.75× speed. The shaded measure repeats while the purple highlight follows the current note.*
 
-[Download the A minor exercise](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.mp3) (MP3, 22.5 seconds, 96 BPM) with a four-beat kick count-in and two passes through the scale or open `assets/A Minor Scale.mp3` from your checkout.
+[Download A Minor Scale.mp3](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.mp3) or open `assets/A Minor Scale.mp3` from your checkout. The 22.5-second exercise starts with four kick beats and runs through the scale twice at 96 BPM.
 
 ## Build from source
 
@@ -41,7 +41,7 @@ cargo build --release --locked --manifest-path gpu/Cargo.toml
 
 Double-click **LowKey.exe**. Keep DirectML.dll and htdemucs.onnx beside it. Your default browser opens a local page. If it doesn't open, copy the address from the console into Chrome or Edge. Close the console to shut down the app.
 
-1. Choose or drop your own audio file. Try a short MP3, FLAC or WAV first. Separation defaults to NVIDIA GPU (Auto) with CPU fallback. The default file size limit is 150 MB. Very long files can exhaust memory.
+1. Click **Choose audio file** and open `assets/A Minor Scale.mp3`, or drop your own recording onto the page. Separation defaults to NVIDIA GPU (Auto) with CPU fallback. The default file size limit is 150 MB. Very long files can exhaust memory.
 2. Press Space or click Play to start or pause. Use Solo bass to study the line, or Mute bass to play with the other instruments. The sliders mix the two mono stems. Use the speed menu to slow down. Click anywhere in a measure to jump to that time.
 3. Drag across the score in either direction, including across rows, to set A and B and enable Loop. The purple band stays visible while the passage repeats. If paused, press Space to start. Press Escape during a drag to cancel. You can also set A and B with the buttons. Click Loop to toggle the selection off or back on. Seeking outside the selection turns looping off.
 4. Check the time signature and beat counter beside the metronome. Use **Beat 1 here** at a downbeat to align the bar lines. Speed changes playback.
