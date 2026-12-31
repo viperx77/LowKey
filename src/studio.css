@@ -1,0 +1,160 @@
+/* The practice screen keeps playback and score navigation visible. */
+#engineHome { margin-left:auto }
+#engineHome:empty { display:none }
+.practicing header { padding:14px 0; margin-bottom:18px; gap:8px }
+.practicing header .brand { margin-right:12px; font-size:21px }
+.practicing header img { width:32px; height:32px }
+.practicing #replace { margin-left:auto; border-radius:9px 0 0 9px }
+.practicing #back { background:none; border:none; border-left:1px solid var(--line); border-radius:0; color:#c8c4d8 }
+.practicing #back:hover { color:white }
+.practicing button, .practicing select, .practicing input, .menu summary { font-size:14px }
+.practicing :focus-visible { outline:2px solid #cab7ff; outline-offset:3px }
+.practicing input[type=checkbox] { width:15px; height:15px; margin:0 }
+.practicing label { font-size:14px; cursor:pointer }
+.menu { position:relative }
+.menu summary, .tool, #loop {
+ display:inline-flex; align-items:center; justify-content:center; gap:7px; white-space:nowrap
+}
+.menu summary {
+ color:#e6e1f5; background:#242430; border:1px solid #3a3948;
+ padding:0 13px; height:38px; border-radius:9px; font-weight:500; list-style:none
+}
+.menu summary::-webkit-details-marker { display:none }
+.menu summary:hover, .menu[open] summary { border-color:var(--m) }
+#importOptions { margin-left:-9px }
+#importOptions summary { border-radius:0 9px 9px 0; padding:0 10px }
+.flyout {
+ position:absolute; top:calc(100% + 6px); right:0; z-index:5;
+ background:#21212d; border:1px solid #434154; border-radius:12px;
+ padding:6px; box-shadow:0 12px 40px #05050d99; min-width:168px
+}
+#engineStudio label { padding:10px; display:grid; gap:10px }
+#exports .flyout button { display:block; width:100%; text-align:left; background:none; border:none }
+#exports .flyout button:hover { background:#383549 }
+.songHeading { gap:14px }
+.trackName { flex:1; min-width:0 }
+#title { font-size:clamp(21px,2vw,27px); letter-spacing:-.6px; margin-bottom:3px }
+#album .cover { width:58px; height:58px; border-radius:10px }
+#albumText:not(:empty)::before { content:" · " }
+#studio small { line-height:1.55; color:#b1afc4 }
+#studio #artTools { margin:2px 0 0; font-size:13px }
+#artTools summary { font-weight:500 }
+#artTools[open] #artForm { margin-top:10px }
+#artStatus:not(:empty) { display:block; padding-top:6px }
+#player {
+ margin:16px 0; top:8px; padding:0 18px; background:#1d1d28;
+ border:1px solid #343342; box-shadow:0 6px 18px #09081033
+}
+#player .transport { gap:12px; padding:14px 0; flex-wrap:nowrap }
+#play, #toStart { flex:none }
+#play { width:44px; height:44px; border-radius:50%; font-size:18px; padding:0 }
+#play:hover { background:#d9ceff }
+#toStart { width:30px; background:none; border:none; color:#d0cbdf }
+#toStart:hover { color:var(--m) }
+#now, #total { font-size:14px; font-variant-numeric:tabular-nums }
+#now { margin-left:6px }
+#total { color:#b6b2c8 }
+#seek { cursor:pointer; min-width:60px }
+#speed { background:#2b2b39; padding:6px 8px; margin-left:6px }
+#beatReadout { min-width:156px; font-size:14px; text-align:center }
+.practiceBar { padding:10px 0; border-top:1px solid var(--line); gap:18px }
+.group, .toolGroup { gap:5px }
+.practiceBar button, .toolGroup button, .views button { padding:8px 11px; border-radius:8px }
+.practiceBar button:not(.on), .toolGroup button {
+ border:1px solid transparent; color:#dedbec; background:none
+}
+.practiceBar button:not(.on):hover, .toolGroup button:hover { background:#333242; color:white }
+.pulseGroup { padding-left:18px; border-left:1px solid #40404e; gap:14px }
+.pulseGroup label { color:#d1cde0 }
+.loopGroup, .toolGroup { margin-left:auto }
+#player #a, #player #b {
+ color:#c6c1d9; background:#15151e; font:13px Consolas,monospace;
+ border:1px solid #333242; font-variant-numeric:tabular-nums; padding:7px 9px
+}
+#player #a:hover, #player #b:hover { border-color:var(--m) }
+#player #mixPanel { border-top:1px solid var(--line); padding:16px 10px; gap:32px }
+#mixPanel label { flex:1; min-width:160px; max-width:360px; gap:16px }
+#mixPanel input { flex:1; min-width:70px }
+#chartTools, #cueRow { margin:0; padding:12px 0 }
+#controls { gap:18px; margin-bottom:12px }
+#controls .views { padding:3px; gap:2px; border-radius:10px; background:#23232f }
+#controls .views button:not(.on) { color:#c6c4d4 }
+#controls label { color:#ccc8db }
+#studio .tool[aria-expanded=true] { background:#373049; color:#e3d5ff; border-color:#514567 }
+.tool svg { color:#b9afd2 }
+#helpToggle { padding:9px }
+.tools {
+ background:#1c1c26; border:1px solid #333240; border-radius:14px; padding:17px 20px;
+ margin-bottom:14px; font-size:14px
+}
+.tools input[type=number] { background:#15151f; padding:8px; width:90px }
+.tools .row { gap:12px 18px }
+#timingPanel b { min-width:108px }
+#timingPanel #beatTools { margin:12px 0 0 126px; gap:8px }
+#techControls { border-top:1px solid var(--line); margin-top:14px; padding-top:14px }
+#refsPanel small:not(:empty) { display:block; margin-top:6px }
+#refsPanel details { background:#242431; margin-bottom:0 }
+#refsPanel #rsHelp { background:none }
+#refsPanel #refError { color:#ffb69c }
+#gestures { display:flex; flex-wrap:wrap; gap:18px 24px; color:#d0ccdf }
+kbd { background:#343342; border:1px solid #4d4c61; color:white; padding:3px 6px; border-radius:5px }
+#score { margin-top:0 }
+@media(max-width:1020px) {
+ .practiceBar { gap:6px; justify-content:space-between }
+ .practiceBar button, .toolGroup button { padding:7px }
+ .pulseGroup { padding:0; border:0; gap:6px }
+ .loopGroup { margin:0 }
+ #player { padding:0 12px }
+ #player #a, #player #b { padding:7px 5px }
+}
+@media(max-width:890px) {
+ .practiceBar { display:grid; grid-template-columns:auto auto; gap:8px }
+ .loopGroup { grid-column:1/-1; justify-content:center }
+ .pulseGroup { justify-content:end }
+ #controls { gap:10px }
+ #timingPanel #beatTools { margin-left:0 }
+ #player .transport { gap:7px }
+ #player #mixPanel { gap:14px }
+}
+@media(max-width:760px) {
+ #player { position:static }
+ #controls { justify-content:space-between }
+ .toolGroup { width:100%; margin:0; justify-content:space-between }
+ #player .transport { flex-wrap:wrap; padding:10px 0 }
+ #beatReadout { min-width:auto }
+ #player #seek { min-width:72px }
+ .tools { padding:14px }
+ #studio #albumQuery { min-width:140px }
+ #studio #albumList { grid-template-columns:1fr }
+}
+@media(max-width:650px) {
+ .practicing header { gap:4px; flex-wrap:nowrap }
+ .practicing header .brand { font-size:0; gap:0; margin:0 }
+ .practicing header button { font-size:13px; padding:8px }
+ #importOptions { margin-left:-5px }
+ #importOptions summary { height:35px }
+ #player .transport { display:grid; grid-template-columns:auto auto auto 1fr auto; row-gap:10px }
+ #speed { grid-column:1/3; margin:0; width:100% }
+ #beatReadout { grid-column:3/-1; justify-self:end }
+ .practiceBar { display:flex; justify-content:center }
+ .practiceBar .group { width:100%; justify-content:space-between }
+ #player .practiceBar { gap:5px }
+ #player #now { margin:0 }
+ #player #play { width:38px; height:38px }
+ #studio button, #studio label, #studio select { font-size:13px }
+ #controls .toolGroup { gap:2px }
+ .toolGroup .tool { padding:7px 4px; gap:4px }
+ #studio .views button { padding:8px }
+ .songHeading { gap:8px }
+ #exports summary { padding:0 9px }
+ #summary { font-size:12px }
+ #album .cover { width:42px; height:42px }
+}
+@media(max-width:380px) {
+ .toolGroup .tool:not(#helpToggle) svg { display:none }
+ #player { padding:0 6px }
+ #player .practiceBar button { padding:6px 4px }
+}
+@media print {
+ #studio .tools, #studio #controls, #studio #player, #studio .menu, #studio #artTools { display:none!important }
+}

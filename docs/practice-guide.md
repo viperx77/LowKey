@@ -4,7 +4,7 @@
 
 [Download A Minor Scale.mp3](https://raw.githubusercontent.com/viperx77/LowKey/main/assets/A%20Minor%20Scale.mp3) or use `assets/A Minor Scale.mp3` from the repository. Count four quarter-note kicks before playing. The bass enters at 0:02.5 and plays the A natural minor scale up and down twice at 96 BPM in 4/4. The kick continues on every beat for the full 22.5 seconds.
 
-To match the screenshots, pause at 0:00, choose **4/4**, set **BPM** to **96**, and click **Beat 1 here**. The bass rests for the entire first measure.
+To match the screenshots, pause at 0:00, open **Timing**, choose **4/4**, set **BPM** to **96**, and click **Beat 1 here**. The bass rests for the entire first measure.
 
 ## 1. Import a recording
 
@@ -22,13 +22,13 @@ Press **Space** to play or pause. Toggle **Solo bass** to hear the part alone, t
 
 ![Playback controls with 0.75× speed, metronome off, 4/4 time and Both selected](images/settings.png)
 
-Choose **Tab only** to see where to put your fingers, **Bass clef** to read the staff, or **Both** to line them up. Leave **Follow** on to keep upcoming measures in view.
+Click **Timing** again to close the panel. Choose **Tab only** to see where to put your fingers, **Bass clef** to read the staff, or **Both** to line them up. Leave **Follow** on to keep upcoming measures in view.
 
 ![Four-string tab with fret 2 on the A string highlighted in the second measure](images/tab.png)
 
 Read the tab from left to right. The top line is the G string and the bottom line is E. A **0** means play the open string. In the shaded measure, play the open A string, frets **2** and **3** on A, then the open D string. The bright purple **2** marks the current note.
 
-If a shift feels awkward, try **Favor open strings**, **Favor fretted notes** or **Near fret 5** under **Fingering**. The same pitch can often be played on another string.
+If a shift feels awkward, try **Favor open strings**, **Favor fretted notes** or **Near fret 5** under **Score → Fingering**. The same pitch can often be played on another string.
 
 ### Try the one-bar count-in
 
@@ -36,7 +36,7 @@ Leave **1-bar count-in** unchecked when starting the sample at 0:00. Its first f
 
 To practice without replaying those kicks, pause and click the first bass note in measure 2. Check **1-bar count-in** beside **Mute bass** and press **Space**. The beat display counts from 1 to 4 before the bass starts. At 0.75× speed, that takes about 3.3 seconds.
 
-Use **Click** to adjust the volume. You can leave the metronome off. Press **Escape** to cancel the count or **W** to rewind. LowKey saves the checkbox for this song. If you loop a passage, the count plays only when you start or resume playback.
+Open **Mix** and use **Click** to adjust the volume. You can leave the metronome off. Press **Escape** to cancel the count or **W** to rewind. LowKey saves the checkbox for this song. If you loop a passage, the count plays only when you start or resume playback.
 
 ## 3. Loop a measure and play along
 
@@ -53,7 +53,7 @@ To hear the sample’s recorded kicks again, uncheck **1-bar count-in** and clic
 
 ## 4. Correct a technique
 
-Turn on **Techniques**, then right-click a note to open **Note technique**. Use **Attack** to mark a slap or pop. Set **Slide in** and **Slide out** independently. The example marks a slap followed by an upward slide.
+Open **Score**, turn on **Techniques**, then right-click a note to open **Note technique**. Use **Attack** to mark a slap or pop. Set **Slide in** and **Slide out** independently. The example marks a slap followed by an upward slide.
 
 ![Note technique dialog with Slap selected and an upward slide out](images/technique.png)
 
@@ -65,9 +65,11 @@ Choose **Library**. Search for **A Minor Scale** and click **Practice** to reope
 
 ![Practice library filtered to A Minor Scale, with the Practice button on the right](images/library.png)
 
-The sample stays in MP3 format. The **Bass WAV** and **Band WAV** buttons export separate audio files for the bass and backing track. **Print score** uses the notation view you selected.
+The sample stays in MP3 format. Open **Export** and choose **Bass WAV** or **Band WAV** to save a separate audio file. **Print score** uses the notation view you selected.
 
 ## Fix timing
+
+Open **Timing** above the score to find the beat grid and highlight sync controls.
 
 | What you notice | What to try |
 | --- | --- |

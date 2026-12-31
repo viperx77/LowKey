@@ -319,6 +319,8 @@ fn main() -> Result<()> {
                 "text/html; charset=utf-8",
                 include_bytes!("index.html").to_vec(),
             )
+        } else if req.url() == "/studio.css" {
+            ("text/css; charset=utf-8", include_bytes!("studio.css").to_vec())
         } else if req.url() == "/mark.png" {
             ("image/png",include_bytes!("../assets/mark.png").to_vec())
         } else if req.url() == "/favicon.ico" {

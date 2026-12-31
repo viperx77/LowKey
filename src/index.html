@@ -38,7 +38,8 @@
 #beatTools{margin:8px 0}#beatTools button{padding:8px 11px}
 #bpm{width:96px!important}
 </style>
-<header><div class=brand><img width="38" height="38" alt="" src="/mark.png">LowKey</div><label class=end title="Applies to new stem separations only">Stem separation <select id=engine><option value=cuda>NVIDIA GPU (Auto)</option><option value=cpu>CPU</option></select></label><button id=back hidden>← Library</button><button id=replace hidden>＋ Import track</button></header>
+<link rel=stylesheet href="/studio.css">
+<header><div class=brand><img width="38" height="38" alt="" src="/mark.png">LowKey</div><div id=engineHome><label class=end title="Applies to new stem separations only">Stem separation <select id=engine><option value=cuda>NVIDIA GPU (Auto)</option><option value=cpu>CPU</option></select></label></div><button id=back hidden>← Library</button><button id=replace hidden>＋ Import track</button><details id=importOptions class=menu hidden><summary aria-label="Import settings" title="Import settings"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M12 4v16M19 4v16M2 8h6m1 8h6m1-7h6"/></svg></summary><div class=flyout id=engineStudio></div></details></header>
 <main><input type=file id=file hidden accept=".mp3,.wav,.flac,.m4a,.ogg,.aac,.aiff"><p id=error role=alert></p>
 <div id=artPref><label><input type=checkbox id=autoArt> Find album art when importing audio</label> <small>Searches Deezer using the filename’s artist and title. Audio stays on this computer.</small></div>
 <div id=rsBrowse><details id=rsPanel><summary>Rocksmith · Search local songs and bass references</summary>
@@ -52,26 +53,72 @@
 <article><div class=tag>BASS PRACTICE STUDIO</div><h1>Learn the bass<br>line by line.</h1><p>Drop in a song to isolate the bass, follow the notes and play along with the band.</p><button class="primary large" id=choose>↑ &nbsp; Choose audio file</button><br><small>MP3, WAV, FLAC, M4A and more · Up to <span id=audioLimit></span> MB<br>Imports are saved in your local practice library.</small></article></div>
 <div class=features><div><b><span>01</span>Hear the part</b><small>Solo the bass or turn it down to take its place.</small></div><div><b><span>02</span>Read along</b><small>Follow bass clef and four-string tab together.</small></div><div><b><span>03</span>Work on a phrase</b><small>Slow the track down and loop the tricky bars.</small></div></div></section>
 <section id=busy hidden><h2>Separating the track…</h2><p style="margin:20px auto">Keep this tab open. Processing a full song can take several minutes.</p><progress></progress><p id=elapsed style="margin:auto"></p></section>
-<section id=studio hidden><div class=row><div id=album></div><div><h2 id=title></h2><small id=summary></small></div><div class="end row"><button id=saveBass>↓ Bass WAV</button><button id=saveBand>↓ Band WAV</button><button id=printBtn>Print score</button></div></div>
-<small id=albumText></small><small id=artStatus role=status></small>
+<section id=studio hidden>
+<div class="row songHeading">
+ <div id=album></div>
+ <div class=trackName><h2 id=title></h2><small id=summary></small><small id=albumText></small></div>
+ <details class=menu id=exports><summary><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Export</summary>
+ <div class=flyout><button id=saveBass>↓ Bass WAV</button><button id=saveBand>↓ Band WAV</button><button id=printBtn>Print score</button></div></details>
+</div>
+<small id=artStatus role=status></small>
 <details id=artTools><summary>Find album art</summary>
 <form class=row id=artForm><input type=search id=albumQuery maxlength=220 required aria-label="Artist and song title" placeholder="Artist and song title"><button type=submit class=primary>Search Deezer</button><button type=button id=clearAlbum hidden>Restore filename and remove cover</button></form>
 <div id=albumList></div></details>
-<div class=box id=player><div class=row><button id=toStart aria-label="Go to start" title="Go to start · Press W to stop and rewind"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h2.5v14H3zM17 3v14L6 10z"/></svg></button><button class=primary aria-label=Play id=play>▶</button><span class=mono id=now>0:00</span><input aria-label=Position id=seek type=range min=0 step=.01 value=0><span class=mono id=total></span><select id=speed aria-label=Speed><option value=".5">0.5×</option><option value=".65">0.65×</option><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select><span id=beatReadout></span><button id=metro aria-pressed=false title="Click on each beat, with an accent on beat one">Metronome off</button><label id=clickLevel hidden>Click <input type=range id=clickVol min=0 max=100 value=55 aria-label="Metronome volume"></label></div>
-<div class=row style="margin-top:14px"><label>Bass<input id=bass type=range min=0 max=1.5 step=.01 value=1></label><label>Band<input id=band type=range min=0 max=1 step=.01 value=1></label><button id=solo>Solo bass</button><button id=mute>Mute bass</button><label title="Count one bar before Play, even with the metronome off"><input id=countIn type=checkbox> 1-bar count-in</label><div class="row end"><button id=a>Set A</button><button id=b>Set B</button><button id=loop>Loop</button></div></div>
-<div class="row sync"><b>Highlight sync</b><button id=earlier title="Move highlights 25 ms earlier">− Earlier</button><input type=range id=syncRange min=-2000 max=2000 step=5 value=0 aria-label="Highlight delay in milliseconds"><button id=later title="Move highlights 25 ms later">Later +</button><output class=mono id=syncValue for=syncRange>0 ms</output><button id=resetSync>Reset</button><small>Saved per song</small></div>
-<div id=chartTools class=row hidden><label>Difficulty <select id=difficulty></select></label>
+<div class=box id=player>
+ <div class="row transport">
+  <button id=toStart aria-label="Go to start" title="Go to start · Press W to stop and rewind"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h2.5v14H3zM17 3v14L6 10z"/></svg></button><button class=primary aria-label=Play id=play>▶</button><span class=mono id=now>0:00</span><input aria-label=Position id=seek type=range min=0 step=.01 value=0><span class=mono id=total></span><select id=speed aria-label=Speed><option value=".5">0.5×</option><option value=".65">0.65×</option><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select>
+  <span id=beatReadout></span>
+ </div>
+ <div class="row practiceBar">
+  <div class="row group" role=group aria-label="Mix and isolation">
+   <button class="tool" id="mixToggle" aria-controls="mixPanel" aria-expanded="false" aria-label="Mix" title="Bass, band and click volume"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5m0 4v5m8-14v9m0 4v1m8-14v1m0 4v9M1 10h6m2 4h6m2-8h6"/></svg>Mix</button>
+   <button id=solo>Solo bass</button><button id=mute>Mute bass</button>
+  </div>
+  <div class="row group pulseGroup" role=group aria-label="Beat and count-in">
+   <button id=metro aria-pressed=false title="Click on each beat, with an accent on beat one">Metronome off</button>
+   <label title="Count one bar before Play, even with the metronome off"><input id=countIn type=checkbox> 1-bar count-in</label>
+  </div>
+  <div class="row group loopGroup" role=group aria-label="Loop selection">
+   <button id=a title="Set loop start at the current position">Set A</button><button id=b title="Set loop end at the current position">Set B</button><button id=loop><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V8c0-2 1-3 3-3h14l-3-3m3 3-3 3M21 14v2c0 2-1 3-3 3H4l3-3m-3 3 3 3"/></svg> Loop</button>
+  </div>
+ </div>
+ <div id=mixPanel class=row hidden>
+  <label>Bass<input id=bass type=range min=0 max=1.5 step=.01 value=1></label><label>Band<input id=band type=range min=0 max=1 step=.01 value=1></label>
+  <label id=clickLevel>Click <input type=range id=clickVol min=0 max=100 value=55 aria-label="Metronome volume"></label>
+ </div>
+ <div id=chartTools class=row hidden><label>Difficulty <select id=difficulty></select></label>
 <div class=row id=sectionGroup><select aria-label="Section" id=partSelect></select><button id=partLoop>Loop section</button></div>
 <label><input type=checkbox id=voiceCue> Vocals</label><label><input type=checkbox id=chordCue> Guitar chords</label></div>
 <div class=row id=cueRow hidden><span id=chordNow></span><span id=words></span></div></div>
-<div class=row id=beatTools><label>Time signature <select id=meter><option value=auto>Auto</option><option>2/4</option><option>3/4</option><option>4/4</option><option>5/4</option><option>7/4</option><option>3/8</option><option>5/8</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select></label>
-<button id=halfBeat title="Halve the pulse rate">½ tempo</button><button id=doubleBeat title="Double the pulse rate">2× tempo</button>
+<div id=controls class=row>
+ <div class=views role=group aria-label="Notation"><button data-view=tab>Tab only</button><button data-view=staff>Bass clef</button><button data-view=both>Both</button></div>
+ <label><input type=checkbox checked id=follow>Follow</label>
+ <div class="row toolGroup">
+  <button class="tool" id="timingToggle" aria-controls="timingPanel" aria-expanded="false" aria-label="Timing" title="Tempo, time signature and highlight sync"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2"/></svg>Timing</button>
+  <button class="tool" id="scoreToggle" aria-controls="scorePanel" aria-expanded="false" aria-label="Score" title="Rhythm, fingering, octaves and techniques"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h10m4 0h4M3 12h3m4 0h11M3 18h10m4 0h4M15 4v4M8 10v4m7 2v4"/></svg>Score</button>
+  <button class="tool" id="refsToggle" aria-controls="refsPanel" aria-expanded="false" aria-label="References" title="PDF, Rocksmith and reference tab"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>References</button>
+  <button class="tool" id="helpToggle" aria-controls="helpPanel" aria-expanded="false" aria-label="Shortcuts" title="Shortcuts"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2.2M12 17h.01"/></svg></button>
+ </div>
+</div>
+<section class=tools id=timingPanel hidden aria-label="Timing">
+ <div class=row><b>Beat grid</b>
+  <label>Time signature <select id=meter><option value=auto>Auto</option><option>2/4</option><option>3/4</option><option>4/4</option><option>5/4</option><option>7/4</option><option>3/8</option><option>5/8</option><option>6/8</option><option>7/8</option><option>9/8</option><option>12/8</option></select></label>
+  <label>BPM <input type=number min=35 max=240 id=bpm></label><label><span id=offsetLabel>Beat offset (s)</span> <input type=number step=.001 id=offset></label>
+  <small id=meterInfo></small>
+ </div>
+ <div class=row id=beatTools><button id=halfBeat title="Halve the pulse rate">½ tempo</button><button id=doubleBeat title="Double the pulse rate">2× tempo</button>
 <button id=setOne title="Align the downbeat to the current playback position">Beat 1 here</button>
-<button id=beatReset>Reset beats</button><small id=meterInfo></small></div>
-<div class=row id=controls><div class=views role=group aria-label="Notation"><button data-view=tab>Tab only</button><button data-view=staff>Bass clef</button><button data-view=both>Both</button></div><label>Rhythm <select id=rhythm><option value=simple>Simple</option><option value=detail>Detailed</option></select></label><label class=end>BPM <input type=number min=35 max=240 id=bpm></label><label><span id=offsetLabel>Beat offset (s)</span> <input type=number step=.001 id=offset></label><label><input type=checkbox checked id=follow>Follow</label></div>
-<div class=row><label>Fingering <select id=fingering><option value=auto>Auto</option><option value=low>Favor open strings</option><option value=fretted>Favor fretted notes</option><option value=fifth>Near fret 5</option><option id=original value=original>Original chart</option></select></label>
-<label id=autoLabel><input type=checkbox id=autoOct> Auto octave correction</label><small id=positionInfo></small></div>
-<div class=row><button id=pdfImport>Import reference PDF</button><input hidden type=file id=pdfFile accept=".pdf,application/pdf">
+<button id=beatReset>Reset beats</button></div>
+ <div class="row sync"><b>Highlight sync</b><button id=earlier title="Move highlights 25 ms earlier">− Earlier</button><input type=range id=syncRange min=-2000 max=2000 step=5 value=0 aria-label="Highlight delay in milliseconds"><button id=later title="Move highlights 25 ms later">Later +</button><output class=mono id=syncValue for=syncRange>0 ms</output><button id=resetSync>Reset</button><small>Saved per song</small></div>
+</section>
+<section class=tools id=scorePanel hidden aria-label="Score settings">
+ <div class=row><label>Rhythm <select id=rhythm><option value=simple>Simple</option><option value=detail>Detailed</option></select></label><label>Fingering <select id=fingering><option value=auto>Auto</option><option value=low>Favor open strings</option><option value=fretted>Favor fretted notes</option><option value=fifth>Near fret 5</option><option id=original value=original>Original chart</option></select></label>
+ <label id=autoLabel><input type=checkbox id=autoOct> Auto octave correction</label><small id=positionInfo></small></div>
+ <div class=row id=techControls><label><input id=showTech type=checkbox checked> Techniques</label><small id=techCount></small>
+<small>S = slap · P = pop · / rises · &#92; falls · Left of note = slide in · Right = slide out · Right-click a note to edit</small></div>
+</section>
+<section class=tools id=refsPanel hidden aria-label="References">
+ <div class=row><button id=pdfImport>Import reference PDF</button><input hidden type=file id=pdfFile accept=".pdf,application/pdf">
 <label id=pdfLabel hidden><input type=checkbox id=pdf> <span id=pdfCaption>Use PDF reference</span></label>
 <label id=pdfTimingLabel hidden><input type=checkbox id=pdfTiming> Guide rhythm</label>
 <button hidden id=pdfDownload>Download PDF</button><button hidden id=pdfClear>Remove PDF</button></div>
@@ -85,18 +132,51 @@
 <div class=row><button class=primary id=applyRef>Apply tab</button><button id=importRef>Load .txt</button><input type=file id=refFile accept=".txt,.tab,text/plain" hidden><button id=clearRef>Clear tab</button><label><input id=guide type=checkbox>Guide rhythm from tab spacing</label></div>
 <small>Matches the best passage by pitch, in standard E A D G tuning. For rhythm guidance, use evenly spaced 4/4 bars with aligned bar lines. Playback follows the recording.</small>
 <small id=refError role=alert></small></details><small id=refStatus role=status></small>
-<div class=row id=techControls><label><input id=showTech type=checkbox checked> Techniques</label><small id=techCount></small>
-<small>S = slap · P = pop · / rises · &#92; falls · Left of note = slide in · Right = slide out · Right-click a note to edit</small></div>
+</section>
+<section class=tools id=helpPanel hidden aria-label="Shortcuts">
+ <div id=gestures><span><kbd>Space</kbd> Play or pause</span><span><kbd>W</kbd> Stop and rewind</span>
+ <span><kbd>Esc</kbd> Cancel count-in or drag</span><span>Click a measure to seek</span><span>Drag to loop</span><span>Right-click a note to edit</span></div>
+</section>
 <dialog id=techEditor aria-labelledby=techTitle><h2 id=techTitle>Note technique</h2>
 <label>Attack <select id=attackType><option value=0>Unmarked</option><option value=1>Slap (S)</option><option value=2>Pop (P)</option></select></label>
 <label>Slide in <select id=slideIn><option value=0>None</option><option value=1>Up /</option><option value=-1>Down &#92;</option></select></label>
 <label>Slide out <select id=slideOut><option value=0>None</option><option value=1>Up /</option><option value=-1>Down &#92;</option></select></label>
 <div class=row><button id=techReset>Reset</button><button id=techCancel>Cancel</button><button class=primary id=techSave>Save</button></div></dialog>
-<small id=gestures>Space to play or pause · W to stop and rewind · Click anywhere in a measure to seek · Drag across the score to loop · Click Loop to turn it off</small>
 <div id=score></div></section></main>
 <script src="/config.js"></script><script src="/meter.js"></script><script src="/practice.js"></script><script src="/pdf.js"></script><script src="/companion.js"></script><script src="/artwork.js"></script><script src="/rocksmith.js"></script><script>
 const $=s=>document.getElementById(s);
 const engine=$('engine');
+const tools=[...document.querySelectorAll('#studio .tool')];
+function setTool(button,open){
+ const panel=$(button.getAttribute('aria-controls'));
+ button.setAttribute('aria-expanded',String(open));
+ panel.hidden=!open;
+ if(panel.id==='refsPanel'&&!open)stopSample()
+}
+for(const button of tools)button.onclick=()=>{
+ const open=button.getAttribute('aria-expanded')==='false';
+ for(const other of tools){
+  if(other===button)setTool(other,open);
+  else if(other.id!=='mixToggle'&&button.id!=='mixToggle')setTool(other,false)
+ }
+};
+const menus=document.querySelectorAll('.menu');
+for(const menu of menus)menu.addEventListener('focusout',e=>{
+ if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false
+});
+document.addEventListener('click',event=>{
+ for(const menu of menus)if(!menu.contains(event.target)||event.target.closest('button'))menu.open=false
+});
+function resetTools(){
+ for(const button of tools)setTool(button,false);
+ for(const menu of menus)menu.open=false
+}
+function closeTools(){
+ for(const menu of menus)if(menu.open){menu.open=false;menu.querySelector('summary').focus();return}
+ const open=tools.filter(b=>b.getAttribute('aria-expanded')==='true');
+ const button=open.find(b=>b===document.activeElement||$(b.getAttribute('aria-controls')).contains(document.activeElement))||open.at(-1);
+ if(button){setTool(button,false);button.focus({preventScroll:true})}
+}
 engine.value=lowkeyConfig.engine;
 $('audioLimit').textContent=lowkeyConfig.imports.audio_mb;
 $('follow').checked=lowkeyConfig.practice.follow;
@@ -159,12 +239,12 @@ function setMetro(enabled){
  $('metro').classList.toggle('on',enabled);
  $('metro').setAttribute('aria-pressed',String(enabled));
  $('metro').textContent=enabled?'Metronome on':'Metronome off';
- $('clickLevel').hidden=!enabled&&!$('countIn').checked;
+
  restartClicks()
 }
 $('countIn').onchange=()=>{
  cancelCountIn();
- $('clickLevel').hidden=!metroOn&&!$('countIn').checked;
+
  saveSettings()
 };
 $('metro').onclick=()=>{setup();setMetro(!metroOn);saveSettings()};
@@ -173,7 +253,7 @@ $('clickVol').onchange=saveSettings;
 for(const name of ['pause','seeking','waiting','ended','emptied'])audio.addEventListener(name,stopClicks);
 audio.addEventListener('playing',()=>{if(!metroTimer)restartClicks()});
 for(const name of ['seeked','ratechange'])audio.addEventListener(name,restartClicks);
-function mix(){gains[0].gain.value=mode==='mute'?0:+$('bass').value;gains[1].gain.value=mode==='solo'?0:+$('band').value;for(let k of ['solo','mute'])$(k).classList.toggle('on',mode===k)}
+function mix(){gains[0].gain.value=mode==='mute'?0:+$('bass').value;gains[1].gain.value=mode==='solo'?0:+$('band').value;for(let k of ['solo','mute']){ $(k).classList.toggle('on',mode===k);$(k).setAttribute('aria-pressed',String(mode===k)) }}
 for(let k of ['solo','mute'])$(k).onclick=()=>{mode=mode===k?'':k;mix()};
 $('bass').oninput=$('band').oninput=()=>{mode='';mix()};
 $('choose').onclick=$('replace').onclick=()=>$('file').click();
@@ -198,6 +278,11 @@ function renderCatalog(){
  $('home').hidden=loading||!!duration||!!catalog.length;
  $('replace').hidden=loading||(!duration&&!catalog.length);
  $('back').hidden=loading||!duration;
+ const active=!!duration&&!loading;
+ document.body.classList.toggle('practicing',active);
+ $('importOptions').hidden=!active;
+ const home=$(active?'engineStudio':'engineHome');
+ if(!home.contains(engine))home.append(engine.parentElement);
  $('count').textContent=catalog.length+' saved song'+(catalog.length===1?'':'s')+' · On this computer';
  let filter=$('filter').value.toLowerCase().trim();
  for(let song of catalog){
@@ -225,7 +310,7 @@ async function refresh(){
 }
 $('filter').oninput=renderCatalog;
 $('back').onclick=()=>{
- cancelCountIn();mountRock(false);
+ resetTools();cancelCountIn();mountRock(false);
  audio.pause();duration=0;looping=false;songId='';notes=[];events=[];rows=[];current=oldRow=null;
  URL.revokeObjectURL(audio.src);audio.removeAttribute('src');packed=null;
  $('studio').hidden=true;$('score').replaceChildren();$('filter').value='';$('error').textContent='';
@@ -306,7 +391,7 @@ for(let b of document.querySelectorAll('[data-view]'))b.onclick=()=>{showView(b.
 async function load(f,entry,rs=null){
  if((!f&&!entry&&!rs)||loading)return;
  if(f&&(f.size>lowkeyConfig.imports.audio_mb*1000000||!f.size)){$('error').textContent='Choose a nonempty audio file up to '+lowkeyConfig.imports.audio_mb+' MB.';return}
- cancelCountIn();stopSample();engine.disabled=true;setup();audio.pause();loading=true;$('error').textContent='';$('studio').hidden=true;renderCatalog();$('busy').hidden=false;
+ resetTools();cancelCountIn();stopSample();engine.disabled=true;setup();audio.pause();loading=true;$('error').textContent='';$('studio').hidden=true;renderCatalog();$('busy').hidden=false;
  $('busy').querySelector('h2').textContent=entry?'Opening saved song…':'Checking library…';
  $('busy').querySelector('p').hidden=true;
  let start=Date.now();$('elapsed').textContent='';let timer=setInterval(()=>$('elapsed').textContent=time((Date.now()-start)/1000)+' elapsed',1000);
@@ -471,6 +556,7 @@ $('b').onclick=()=>{B=audio.currentTime||duration;if(B<=A+.1)A=0;loopUI()};
 $('loop').onclick=()=>{looping=!looping;if(looping)audio.currentTime=A;loopUI()};
 audio.onended=()=>{if(looping){audio.currentTime=A;audio.play()}};
 window.onkeydown=e=>{
+ if(e.key==='Escape'&&!$('techEditor').open&&!selection&&!countIn){closeTools();return}
  if(!duration||loading||$('techEditor').open||e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Escape'&&countIn){cancelCountIn();return}
  if(e.key==='Escape'&&selection){cancelSelection();return}

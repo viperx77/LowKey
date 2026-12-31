@@ -42,11 +42,24 @@ cargo build --release --locked --manifest-path gpu/Cargo.toml
 Double-click **LowKey.exe**. Keep DirectML.dll and htdemucs.onnx beside it. Your default browser opens a local page. If it doesn't open, copy the address from the console into Chrome or Edge. Close the console to shut down the app.
 
 1. Click **Choose audio file** and open `assets/A Minor Scale.mp3`, or drop your own recording onto the page. Separation defaults to NVIDIA GPU (Auto) with CPU fallback. The default file size limit is 150 MB. Very long files can exhaust memory.
-2. Press **Space** or click **Play** to start or pause. Press **W** to stop and return to 0:00. The **Go to start** button to the left of Play jumps to 0:00 and keeps playing if playback is active. Use Solo bass to study the line, or Mute bass to play with the other instruments. The sliders mix the two mono stems. Use the speed menu to slow down. Click anywhere in a measure to jump to that time.
+2. Press **Space** or click **Play** to start or pause. Press **W** to stop and return to 0:00. The **Go to start** button to the left of Play jumps to 0:00 and keeps playing if playback is active. Use Solo bass to study the line, or Mute bass to play with the other instruments. Open **Mix** to adjust the bass, band and click volumes. Use the speed menu to slow down. Click anywhere in a measure to jump to that time.
 3. Drag across the score in either direction, including across rows, to set A and B and enable Loop. The purple band stays visible while the passage repeats. If paused, press Space to start. Press Escape during a drag to cancel. You can also set A and B with the buttons. Click Loop to toggle the selection off or back on. Seeking outside the selection turns looping off.
-4. For a bar of clicks before playback, check **[1-bar count-in](#one-bar-count-in)** in the player. Check the time signature and beat counter beside the metronome. Use **Beat 1 here** at a downbeat to align the bar lines. Speed changes playback.
-5. Choose **Tab only**, **Bass clef** or **Both** above the score. New imports start in Tab only by default. Printing uses the current view. A fret in parentheses continues the previous note without a new pluck.
-6. Under **Fingering**, try **Auto**, **Favor open strings**, **Favor fretted notes** or **Near fret 5**. Auto plans hand position across open strings and gives matched reference frets priority. The other choices can override those frets. Imported Rocksmith charts start on **Original chart**. Each song remembers its selection. All choices preserve pitch and playback timing.
+4. For a bar of clicks before playback, check **[1-bar count-in](#one-bar-count-in)** in the player. Check the time signature and beat counter beside the metronome. Open **Timing** and use **Beat 1 here** at a downbeat to align the bar lines. Speed changes playback.
+5. Choose **Tab only**, **Bass clef** or **Both** above the score. New imports start in Tab only by default. Choose **Export → Print score** to print the current view. A fret in parentheses continues the previous note without a new pluck.
+6. Under **Score → Fingering**, try **Auto**, **Favor open strings**, **Favor fretted notes** or **Near fret 5**. Auto plans hand position across open strings and gives matched reference frets priority. The other choices can override those frets. Imported Rocksmith charts start on **Original chart**. Each song remembers its selection. All choices preserve pitch and playback timing.
+
+### Player controls
+
+Playback, speed, solo, mute, metronome, count-in and loop controls stay on the player. Switch between tab and staff above the score. Open a panel for more options and click its button again to close it.
+
+| Control | What you can adjust |
+| --- | --- |
+| **Mix** | Bass, band and metronome levels |
+| **Timing** | Time signature, BPM, downbeat, beat offset and highlight sync |
+| **Score** | Rhythm detail, fingering, octave correction and technique markings |
+| **References** | Reference PDF, Rocksmith search and text tab |
+| **?** | Keyboard and mouse shortcuts |
+| **Export** | Save individual WAV stems or print the current score |
 
 ### Album art for imported audio
 
@@ -58,7 +71,7 @@ For existing audio imports open **Find album art** under the title and choose **
 
 ### Slides, slaps and pops
 
-Open a song and check **Techniques** above the score. Rocksmith charts with companion data use the supplied technique flags, including in full-mix mode. For audio transcriptions, LowKey scans the isolated bass on first open and caches its estimates beside the saved track. No new separation is needed. Charts without companion data or isolated bass support manual marks.
+Open **Score** and check **Techniques**. Rocksmith charts with companion data use the supplied technique flags, including in full-mix mode. For audio transcriptions, LowKey scans the isolated bass on first open and caches its estimates beside the saved track. No new separation is needed. Charts without companion data or isolated bass support manual marks.
 
 Read the marks above each note. **S** means slap and **P** means pop. A rising slash (/) or falling slash (\) to the left of the dot or letter shows a slide into the note. A slash to its right shows a slide out. In combined view both parts share one set of marks.
 
@@ -68,7 +81,7 @@ These are listening aids. The detector looks for continuous pitch motion and bri
 
 ### Reference PDFs and octave correction
 
-Open any song and choose **Import reference PDF**. Use a single bass part. The default limits are 25 MB and 60 pages. Four-string tab with selectable numbers works best. For imported audio, use standard tuning. For Rocksmith, use the chart's tuning. The local reader can also estimate pitches from filled noteheads on a clear bass-clef staff. Scans, multiple instruments, chords, unusual layouts, accidentals and hollow notes can cause missed or incorrect matches. Check the match count before relying on the result.
+Open any song and choose **References → Import reference PDF**. Use a single bass part. The default limits are 25 MB and 60 pages. Four-string tab with selectable numbers works best. For imported audio, use standard tuning. For Rocksmith, use the chart's tuning. The local reader can also estimate pitches from filled noteheads on a clear bass-clef staff. Scans, multiple instruments, chords, unusual layouts, accidentals and hollow notes can cause missed or incorrect matches. Check the match count before relying on the result.
 
 **Use PDF reference** changes the displayed octave on matched attacks. **Auto** fingering also follows matched tab positions. Existing pasted and Rocksmith reference matches have priority. **Guide rhythm** appears for evenly spaced measures where the reader can suggest 4/4 placement. LowKey checks that spacing against the recording. Rocksmith charts keep their beat map and **Original chart** bypasses PDF guidance. Playback and highlights always use the recorded attacks.
 
@@ -95,7 +108,7 @@ Missing settings use built-in defaults. Without the file, LowKey uses local Rock
 
 If the bass stem is unusually quiet, LowKey can retry with the left and right channels mixed to the center before separation. It keeps the retry only if the bass level improves substantially and the duration is unchanged. **Centered mix** in the player identifies this result. A **Very little bass detected** message means the bass remains weak.
 
-The dropdown in the header applies to new audio imports and **Import with stems**. Select **CPU** to leave the GPU free. **NVIDIA GPU (Auto)** starts a separate Rust worker and retries on CPU if the worker fails. The player summary shows the engine used. Existing songs open from the library without reprocessing. Decoding, spectral transforms, score analysis and playback still use the CPU.
+Choose **Stem separation** in the library or open the sliders icon beside **Import track** in the player. The selection applies to new audio imports and **Import with stems**. Select **CPU** to leave the GPU free. **NVIDIA GPU (Auto)** starts a separate Rust worker and retries on CPU if the worker fails. The player summary shows the engine used. Existing songs open from the library without reprocessing. Decoding, spectral transforms, score analysis and playback still use the CPU.
 
 The CUDA worker loads NVIDIA CUDA 12 and cuDNN 8 DLLs using `paths.cuda_libraries`. LOWKEY_CUDA_LIB or the older BASSROOM_CUDA_LIB environment variable overrides that path. Without the libraries, the app falls back to CPU.
 
@@ -133,7 +146,7 @@ WEM decoding uses [vgmstream r2168](https://github.com/vgmstream/vgmstream/relea
 
 ### Search and compare
 
-Expand **Rocksmith** in the library or above a score. Search for a filename, artist, title or pack name. LowKey groups duplicate file codes and shows their locations under **Show paths**. The in-song search uses the configured Rocksmith folders. Use **Rescan** after adding files. You can also put compatible .sloppak files in a References folder next to LowKey.exe.
+Expand **Rocksmith** in the library or choose **References → Rocksmith** in the player. Search for a filename, artist, title or pack name. LowKey groups duplicate file codes and shows their locations under **Show paths**. The in-song search uses the configured Rocksmith folders. Use **Rescan** after adding files. You can also put compatible .sloppak files in a References folder next to LowKey.exe.
 
 Open the recording you want to practice. Under **Rocksmith**, adjust the prefilled title or select **Show all playable references** to clear the search and list usable bass parts. Select **Compare bass** on the matching recording. Review the match count, then select **Apply reference**. LowKey saves matched string and fret choices and written timing guidance with that song. It replaces an applied text tab. **Remove reference** restores automatic transcription. The original audio, detected notes and Rocksmith files are unchanged.
 
@@ -141,7 +154,7 @@ Protected .psarc packages are searchable by filename and pack folder only. Artis
 
 ## Reference tab and rhythm
 
-Open a song and expand **Reference tab** above the score. Edit the artist and title, then choose **Search Ultimate Guitar**. The link opens a search in a new tab. Compare bass versions by ratings and vote counts. LowKey does not fetch the results. Paste your chosen plain-text tab into the box and click **Apply tab**, or load a local text file. Keep the original spacing and use four rows in order starting with G|, D|, A| and E|. Use single notes in standard tuning and at least three pitches. If a full chart is too long or contains extra markings, paste a shorter section.
+Open a song and choose **References → Reference tab**. Edit the artist and title, then choose **Search Ultimate Guitar**. The link opens a search in a new tab. Compare bass versions by ratings and vote counts. LowKey does not fetch the results. Paste your chosen plain-text tab into the box and click **Apply tab**, or load a local text file. Keep the original spacing and use four rows in order starting with G|, D|, A| and E|. Use single notes in standard tuning and at least three pitches. If a full chart is too long or contains extra markings, paste a shorter section.
 
 The status line reports how many pitches matched and where the best passage starts. Matching notes use the supplied string and fret. Repeated sections may align to the first occurrence. Unmatched notes retain their detected pitch and use estimated fingerings that favor smaller hand movements. **Guide rhythm from tab spacing** can refine the written rhythm when evenly spaced 4/4 bars agree closely with the recording. Leave it off for free-form spacing. The audio and highlight clock stay unchanged.
 
@@ -153,24 +166,24 @@ Check **1-bar count-in** beside the mix controls, then press **Play** or **Space
 
 - The count-in is off by default. LowKey remembers your choice for each song.
 - The count follows the local tempo, time signature and playback speed. You hear four clicks in 4/4, three in 3/4 and two dotted-quarter clicks in 6/8. The first click is accented.
-- Use **Click** to adjust volume. Leave the **Metronome** off for clicks only during the count-in.
+- Use **Mix → Click** to adjust volume. Leave the **Metronome** off for clicks only during the count-in.
 - Press **Space** or **Escape** to cancel the count. **W** cancels and rewinds. A repeating A/B loop continues without another count between passes.
 
 The count-in adds no measures to the score and does not change the audio file. The sample MP3 already contains four opening kicks. Leave **1-bar count-in** off when playing it from 0:00 to avoid counting twice.
 
 ## Metronome
 
-Click **Metronome off** beside the playback speed to turn it on. Adjust the **Click** slider independently of the bass and band. Click **Metronome on** to turn it off. Both settings are saved per song.
+Click **Metronome off** to turn it on. Open **Mix** to adjust the **Click** slider independently of the bass and band. Click **Metronome on** to turn it off. Both settings are saved per song.
 
 The metronome follows playback speed and accents beat one. The player shows the current signature, beat and local pulse rate. Compound meters use dotted-quarter clicks, so 6/8 has two clicks per bar and 12/8 has four. The score and metronome share a timing map. Highlight sync only moves the display.
 
-For imported audio, Auto checks the bass and backing track for recurring attacks, follows gradual tempo changes and estimates one meter for the song. Older manual tempo adjustments are retained. Choose **Reset beats** to return to the detected map. **½ tempo** and **2× tempo** change how the pulse is counted without changing playback speed. Choose a time signature if the grouping is wrong. Pause or seek to a downbeat and use **Beat 1 here** to align it. Beat shift moves the grid in seconds. Entering a BPM switches to a fixed tempo. Timing controls are saved per song. Tab-spacing rhythm suggestions are limited to 4/4.
+Open **Timing** to adjust the beat grid. For imported audio, Auto checks the bass and backing track for recurring attacks, follows gradual tempo changes and estimates one meter for the song. Older manual tempo adjustments are retained. Choose **Reset beats** to return to the detected map. **½ tempo** and **2× tempo** change how the pulse is counted without changing playback speed. Choose a time signature if the grouping is wrong. Pause or seek to a downbeat and use **Beat 1 here** to align it. Beat shift moves the grid in seconds. Entering a BPM switches to a fixed tempo. Timing controls are saved per song. Tab-spacing rhythm suggestions are limited to 4/4.
 
 ## Highlight sync
 
 The highlight follows detected note attacks and releases. Held notes can continue onto another symbol at a beat or bar boundary. BPM and beat offset control the score layout.
 
-Loop a short phrase with Solo bass on. If the highlight appears before the sound, click **Later +**. If it appears after the sound, click **− Earlier**. Each click moves the display 25 ms along the track. The slider covers two seconds in either direction in 5 ms steps. **Reset** restores automatic timing. Changes apply during playback and are saved per song. The audio, printed rhythms and loop boundaries stay in place. A single offset can compensate for a consistent delay but cannot correct individual transcription mistakes.
+Open **Timing** and loop a short phrase with Solo bass on. If the highlight appears before the sound, click **Later +**. If it appears after the sound, click **− Earlier**. Each click moves the display 25 ms along the track. The slider covers two seconds in either direction in 5 ms steps. **Reset** restores automatic timing. Changes apply during playback and are saved per song. The audio, printed rhythms and loop boundaries stay in place. A single offset can compensate for a consistent delay but cannot correct individual transcription mistakes.
 
 ## Practice library
 
