@@ -56,9 +56,7 @@ try {
     }
     # Remove only the unique staging directory created for this invocation.
     $resolved = (Resolve-Path -LiteralPath $stage).Path
-    if ((Split-Path $resolved) -eq [IO.Path]::GetFullPath($work) -and (Split-Path $resolved -Leaf) -match '^stage-[0-9a-f-]{36}
-} finally { Pop-Location }
-) {
+    if ((Split-Path $resolved) -eq [IO.Path]::GetFullPath($work) -and (Split-Path $resolved -Leaf) -match '^stage-[0-9a-f-]{36}$') {
         Remove-Item -LiteralPath $resolved -Recurse -Force
     }
     Write-Host "Verified release files in $out"

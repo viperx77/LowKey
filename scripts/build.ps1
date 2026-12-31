@@ -4,6 +4,11 @@ param([string]$Tag)
 $ErrorActionPreference = 'Stop'
 Push-Location "$PSScriptRoot/.."
 try {
+    foreach ($file in Get-ChildItem $PSScriptRoot -Filter *.ps1) {
+        $errors = $null
+        [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$null,[ref]$errors)
+        if ($errors.Count) { throw "Syntax error in $file - $($errors.Message)" }
+    }
     $version = (cargo metadata --format-version 1 --no-deps --locked | ConvertFrom-Json).packages[0].version
     if (!$version -or ($Tag -and $Tag -cne "v$version")) { throw "Expected tag v$version, received $Tag" }
     foreach ($manifest in 'Cargo.toml','gpu/Cargo.toml') {
