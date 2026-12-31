@@ -44,7 +44,7 @@ Double-click **LowKey.exe**. Keep DirectML.dll and htdemucs.onnx beside it. Your
 1. Click **Choose audio file** and open `assets/A Minor Scale.mp3`, or drop your own recording onto the page. Separation defaults to NVIDIA GPU (Auto) with CPU fallback. The default file size limit is 150 MB. Very long files can exhaust memory.
 2. Press **Space** or click **Play** to start or pause. Press **W** to stop and return to 0:00. The **Go to start** button to the left of Play jumps to 0:00 and keeps playing if playback is active. Use Solo bass to study the line, or Mute bass to play with the other instruments. The sliders mix the two mono stems. Use the speed menu to slow down. Click anywhere in a measure to jump to that time.
 3. Drag across the score in either direction, including across rows, to set A and B and enable Loop. The purple band stays visible while the passage repeats. If paused, press Space to start. Press Escape during a drag to cancel. You can also set A and B with the buttons. Click Loop to toggle the selection off or back on. Seeking outside the selection turns looping off.
-4. Check the time signature and beat counter beside the metronome. Use **Beat 1 here** at a downbeat to align the bar lines. Speed changes playback.
+4. For a bar of clicks before playback, check **[1-bar count-in](#one-bar-count-in)** in the player. Check the time signature and beat counter beside the metronome. Use **Beat 1 here** at a downbeat to align the bar lines. Speed changes playback.
 5. Choose **Tab only**, **Bass clef** or **Both** above the score. New imports start in Tab only by default. Printing uses the current view. A fret in parentheses continues the previous note without a new pluck.
 6. Under **Fingering**, try **Auto**, **Favor open strings**, **Favor fretted notes** or **Near fret 5**. Auto plans hand position across open strings and gives matched reference frets priority. The other choices can override those frets. Imported Rocksmith charts start on **Original chart**. Each song remembers its selection. All choices preserve pitch and playback timing.
 
@@ -86,7 +86,7 @@ Copy [LowKey.example.json](LowKey.example.json) to `LowKey.json` if needed. Open
 - **paths** — Choose the library, guides, decoder, models, GPU worker folder and CUDA libraries. Changing `library` selects another catalog. It does not move the existing songs. Use trusted locations for executables and DLLs.
 - **separation** — Choose `cuda` (automatic CPU fallback) or `cpu`. Set `threads` from 1 to 256 and `shifts` from 1 to 32. More shifts take longer.
 - **imports** — Set audio size in MB (1–2000), PDF size in MB (1–200) and PDF pages (1–500). The saved album art checkbox takes priority over `find_album_art`.
-- **practice** — Choose a view (`tab`, `staff`, `both`), rhythm (`simple`, `detail`) and fingering (`auto`, `low`, `fretted`, `fifth`). Rocksmith charts start with original fingering. You can also set the metronome, click volume (0–100), automatic scrolling and technique markings. Saved song preferences take priority.
+- **practice** — Choose a view (`tab`, `staff`, `both`), rhythm (`simple`, `detail`) and fingering (`auto`, `low`, `fretted`, `fifth`). Rocksmith charts start with original fingering. Set `practice.count_in` to `true` to enable the one-bar count-in by default. You can also set the metronome, click volume (0–100), automatic scrolling and technique markings. Saved song preferences take priority.
 - **startup** — Set `port` to 0 for an available local port or specify a fixed port. Set `open_browser` to false to open the console address yourself.
 
 Missing settings use built-in defaults. Without the file, LowKey uses local Rocksmith and References folders. Invalid settings stop startup with an error in the console. Run `.\LowKey.exe` from PowerShell to read the error if the window closes.
@@ -146,6 +146,17 @@ Open a song and expand **Reference tab** above the score. Edit the artist and ti
 The status line reports how many pitches matched and where the best passage starts. Matching notes use the supplied string and fret. Repeated sections may align to the first occurrence. Unmatched notes retain their detected pitch and use estimated fingerings that favor smaller hand movements. **Guide rhythm from tab spacing** can refine the written rhythm when evenly spaced 4/4 bars agree closely with the recording. Leave it off for free-form spacing. The audio and highlight clock stay unchanged.
 
 **Simple** rhythm marks short, regularly spaced notes with staccato dots where possible. **Detailed** keeps shorter note values and rests. The selected rhythm, applied tab and guidance setting are saved with the song. **Clear tab** removes the saved reference and restores automatic fingering.
+
+## One-bar count-in
+
+Check **1-bar count-in** beside the mix controls, then press **Play** or **Space**. LowKey counts one bar before starting or resuming from the current position. The beat display shows your place in the count. Playback time stays still until the count finishes.
+
+- The count-in is off by default. LowKey remembers your choice for each song.
+- The count follows the local tempo, time signature and playback speed. You hear four clicks in 4/4, three in 3/4 and two dotted-quarter clicks in 6/8. The first click is accented.
+- Use **Click** to adjust volume. Leave the **Metronome** off for clicks only during the count-in.
+- Press **Space** or **Escape** to cancel the count. **W** cancels and rewinds. A repeating A/B loop continues without another count between passes.
+
+The count-in adds no measures to the score and does not change the audio file. The sample MP3 already contains four opening kicks. Leave **1-bar count-in** off when playing it from 0:00 to avoid counting twice.
 
 ## Metronome
 

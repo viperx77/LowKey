@@ -30,6 +30,14 @@ Read the tab from left to right. The top line is the G string and the bottom lin
 
 If a shift feels awkward, try **Favor open strings**, **Favor fretted notes** or **Near fret 5** under **Fingering**. The same pitch can often be played on another string.
 
+### Try the one-bar count-in
+
+Leave **1-bar count-in** unchecked when starting the sample at 0:00. Its first four kicks are part of the recording.
+
+To practice without replaying those kicks, pause and click the first bass note in measure 2. Check **1-bar count-in** beside **Mute bass** and press **Space**. The beat display counts from 1 to 4 before the bass starts. At 0.75× speed, that takes about 3.3 seconds.
+
+Use **Click** to adjust the volume. You can leave the metronome off. Press **Escape** to cancel the count or **W** to rewind. LowKey saves the checkbox for this song. If you loop a passage, the count plays only when you start or resume playback.
+
 ## 3. Loop a measure and play along
 
 1. Click anywhere in the score to hear that point in the recording.
@@ -41,7 +49,7 @@ If a shift feels awkward, try **Favor open strings**, **Favor fretted notes** or
 
 Click **Loop** to stop repeating. Clicking outside the selection also turns looping off.
 
-To hear the count-in again, click **Go to start** to the left of Play. Playback continues if the song is playing and stays paused if you paused it. Press **W** to stop and return to 0:00, then **Space** when you’re ready. Both controls keep the A/B markers and switch off any loop that starts after 0:00.
+To hear the sample’s recorded kicks again, uncheck **1-bar count-in** and click **Go to start** to the left of Play. Playback continues if the song is playing and stays paused if you paused it. Press **W** to stop and return to 0:00, then **Space** when you’re ready. Both controls keep the A/B markers and switch off any loop that starts after 0:00.
 
 ## 4. Correct a technique
 

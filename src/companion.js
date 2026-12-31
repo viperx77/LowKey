@@ -41,7 +41,7 @@ function stopSample(){
 }
 async function playSample(button,key){
  const same=button===previewButton;stopSample();if(same)return;
- audio.pause();previewButton=button;button.textContent='Loading…';
+ cancelCountIn();audio.pause();previewButton=button;button.textContent='Loading…';
  try{
   const res=await post('/rs-preview','',JSON.stringify({key}));
   const blob=new Blob([await res.arrayBuffer()],{type:'audio/wav'});

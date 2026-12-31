@@ -30,7 +30,8 @@ function planBeats(){
  const {count,unit}=meterParts(label);
  let begin=mod(downbeat,count);
  if(begin>0)begin-=count;
- if(!chartBeats&&time(begin)>0.001)begin-=count;
+ // A small positive attack offset rounds to tick zero, not a pickup bar.
+ if(!chartBeats&&pulse(0)<begin-.5/unit)begin-=count;
  if(boundaries)begin=0;
  const bars=[],times=[],clicks=[];
  let b=begin,idx=0;
@@ -69,6 +70,14 @@ function planBeats(){
   (beatScale!==1?' · '+beatScale+'×':'');
  return {bars,times,clicks,tickAt,tickTime}
 }
+// One bar of clicks at the tempo and meter of the playback position.
+function countInTiming(plan,position,speed){
+ const tick=plan.tickAt(position);
+ const bar=plan.bars.find(b=>tick<b.base+b.size)||plan.bars.at(-1);
+ const {count}=meterParts(bar.sig);
+ const span=plan.tickTime(bar.base+bar.size)-plan.tickTime(bar.base);
+ return {count,interval:span/count/speed}
+}
 function showPulse(t){
  if(!beatPlan)return;
  const clicks=beatPlan.clicks;
@@ -101,6 +110,7 @@ function restoreMeter(meta,manual){
 }
 function meterSettings(){return {meter:$('meter').value,first:downbeat,scale:beatScale,source:beatSource,display:beatPlan?.bars[0]?.sig}}
 function changeMeter(){
+ cancelCountIn();
  $('offsetLabel').textContent=beatSource==='fixed'?'Beat offset (s)':'Beat shift (s)';
  updateScore();restartClicks()
 }

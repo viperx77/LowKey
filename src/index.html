@@ -58,7 +58,7 @@
 <form class=row id=artForm><input type=search id=albumQuery maxlength=220 required aria-label="Artist and song title" placeholder="Artist and song title"><button type=submit class=primary>Search Deezer</button><button type=button id=clearAlbum hidden>Restore filename and remove cover</button></form>
 <div id=albumList></div></details>
 <div class=box id=player><div class=row><button id=toStart aria-label="Go to start" title="Go to start · Press W to stop and rewind"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 3h2.5v14H3zM17 3v14L6 10z"/></svg></button><button class=primary aria-label=Play id=play>▶</button><span class=mono id=now>0:00</span><input aria-label=Position id=seek type=range min=0 step=.01 value=0><span class=mono id=total></span><select id=speed aria-label=Speed><option value=".5">0.5×</option><option value=".65">0.65×</option><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select><span id=beatReadout></span><button id=metro aria-pressed=false title="Click on each beat, with an accent on beat one">Metronome off</button><label id=clickLevel hidden>Click <input type=range id=clickVol min=0 max=100 value=55 aria-label="Metronome volume"></label></div>
-<div class=row style="margin-top:14px"><label>Bass<input id=bass type=range min=0 max=1.5 step=.01 value=1></label><label>Band<input id=band type=range min=0 max=1 step=.01 value=1></label><button id=solo>Solo bass</button><button id=mute>Mute bass</button><div class="row end"><button id=a>Set A</button><button id=b>Set B</button><button id=loop>Loop</button></div></div>
+<div class=row style="margin-top:14px"><label>Bass<input id=bass type=range min=0 max=1.5 step=.01 value=1></label><label>Band<input id=band type=range min=0 max=1 step=.01 value=1></label><button id=solo>Solo bass</button><button id=mute>Mute bass</button><label title="Count one bar before Play, even with the metronome off"><input id=countIn type=checkbox> 1-bar count-in</label><div class="row end"><button id=a>Set A</button><button id=b>Set B</button><button id=loop>Loop</button></div></div>
 <div class="row sync"><b>Highlight sync</b><button id=earlier title="Move highlights 25 ms earlier">− Earlier</button><input type=range id=syncRange min=-2000 max=2000 step=5 value=0 aria-label="Highlight delay in milliseconds"><button id=later title="Move highlights 25 ms later">Later +</button><output class=mono id=syncValue for=syncRange>0 ms</output><button id=resetSync>Reset</button><small>Saved per song</small></div>
 <div id=chartTools class=row hidden><label>Difficulty <select id=difficulty></select></label>
 <div class=row id=sectionGroup><select aria-label="Section" id=partSelect></select><button id=partLoop>Loop section</button></div>
@@ -130,23 +130,28 @@ function scheduleClicks(){
  if(delay>.15||at>=(looping?B:duration))break;
  if(looping&&at<A)continue;
  lastBeat=beat;
- const when=now+Math.max(0,delay);
+ queueClick(now+Math.max(0,delay),accent,queued)
+ }
+}
+function queueClick(when,accent,tones){
  const tone=ctx.createOscillator(),env=ctx.createGain();
  tone.frequency.value=accent?1480:990;
  env.gain.setValueAtTime(0,when);
  env.gain.linearRampToValueAtTime(accent ? .55 : .38,when+.001);
  env.gain.exponentialRampToValueAtTime(.0001,when+.043);
  tone.connect(env).connect(clickBus);
- queued.add(tone);
- tone.onended=()=>{queued.delete(tone);tone.disconnect();env.disconnect()};
+ tones.add(tone);
+ tone.onended=()=>{tones.delete(tone);tone.disconnect();env.disconnect()};
  tone.start(when);tone.stop(when+.046)
- }
+}
+function prepareClickBus(){
+ if(!clickBus){clickBus=ctx.createGain();clickBus.connect(ctx.destination)}
+ clickBus.gain.value=+$('clickVol').value/100;
 }
 function restartClicks(){
  stopClicks();
  if(!metroOn||audio.paused||loading||!duration||audio.seeking)return;
- if(!clickBus){clickBus=ctx.createGain();clickBus.connect(ctx.destination)}
- clickBus.gain.value=+$('clickVol').value/100;
+ prepareClickBus();
  scheduleClicks();metroTimer=setInterval(scheduleClicks,25)
 }
 function setMetro(enabled){
@@ -154,9 +159,14 @@ function setMetro(enabled){
  $('metro').classList.toggle('on',enabled);
  $('metro').setAttribute('aria-pressed',String(enabled));
  $('metro').textContent=enabled?'Metronome on':'Metronome off';
- $('clickLevel').hidden=!enabled;
+ $('clickLevel').hidden=!enabled&&!$('countIn').checked;
  restartClicks()
 }
+$('countIn').onchange=()=>{
+ cancelCountIn();
+ $('clickLevel').hidden=!metroOn&&!$('countIn').checked;
+ saveSettings()
+};
 $('metro').onclick=()=>{setup();setMetro(!metroOn);saveSettings()};
 $('clickVol').oninput=()=>{if(clickBus)clickBus.gain.setTargetAtTime(+$('clickVol').value/100,ctx.currentTime,.005)};
 $('clickVol').onchange=saveSettings;
@@ -215,7 +225,7 @@ async function refresh(){
 }
 $('filter').oninput=renderCatalog;
 $('back').onclick=()=>{
- mountRock(false);
+ cancelCountIn();mountRock(false);
  audio.pause();duration=0;looping=false;songId='';notes=[];events=[];rows=[];current=oldRow=null;
  URL.revokeObjectURL(audio.src);audio.removeAttribute('src');packed=null;
  $('studio').hidden=true;$('score').replaceChildren();$('filter').value='';$('error').textContent='';
@@ -284,7 +294,7 @@ for(const [id,delta] of [['earlier',-25],['later',25],['resetSync',0]]){
 function updateScore(){draw();saveSettings()}
 function saveSettings(){
  if(!songId)return;
- let settings={view,fingering:$('fingering').value,pdf:$('pdf').checked,bpm:+$('bpm').value,phase:+$('offset').value,syncMs,metronome:metroOn,clickVolume:+$('clickVol').value,source,rockRef,rhythm:$('rhythm').value,guide:$('guide').checked};
+ let settings={view,fingering:$('fingering').value,pdf:$('pdf').checked,bpm:+$('bpm').value,phase:+$('offset').value,syncMs,metronome:metroOn,countIn:$('countIn').checked,clickVolume:+$('clickVol').value,source,rockRef,rhythm:$('rhythm').value,guide:$('guide').checked};
  if(companion)Object.assign(settings,{level,voiceCue:$('voiceCue').checked,chordCue:$('chordCue').checked});
  settings.meterSettings=meterSettings();
  settings.autoOct=$('autoOct').checked;settings.pdfTiming=$('pdfTiming').checked;
@@ -296,7 +306,7 @@ for(let b of document.querySelectorAll('[data-view]'))b.onclick=()=>{showView(b.
 async function load(f,entry,rs=null){
  if((!f&&!entry&&!rs)||loading)return;
  if(f&&(f.size>lowkeyConfig.imports.audio_mb*1000000||!f.size)){$('error').textContent='Choose a nonempty audio file up to '+lowkeyConfig.imports.audio_mb+' MB.';return}
- stopSample();engine.disabled=true;setup();audio.pause();loading=true;$('error').textContent='';$('studio').hidden=true;renderCatalog();$('busy').hidden=false;
+ cancelCountIn();stopSample();engine.disabled=true;setup();audio.pause();loading=true;$('error').textContent='';$('studio').hidden=true;renderCatalog();$('busy').hidden=false;
  $('busy').querySelector('h2').textContent=entry?'Opening saved song…':'Checking library…';
  $('busy').querySelector('p').hidden=true;
  let start=Date.now();$('elapsed').textContent='';let timer=setInterval(()=>$('elapsed').textContent=time((Date.now()-start)/1000)+' elapsed',1000);
@@ -359,7 +369,7 @@ async function load(f,entry,rs=null){
  $('reference').hidden=!!chartBeats;
  $('chartInfo').textContent=chartBeats?'Rocksmith beat map · '+meta.bpm+' BPM average · '+(meta.mixOnly?'Full mix':'Separated stems')+(meta.chordCount?' · Chords shown as lowest string':''):'';
  const manual=entry.settings&&(Math.abs(entry.settings.bpm-meta.bpm)>.01||Math.abs(entry.settings.phase-meta.phase)>.006);
- songId=id;showView(entry.settings?.view??lowkeyConfig.practice.view);Object.assign(meta,entry.settings||{});setSync(meta.syncMs);$('clickVol').value=meta.clickVolume??lowkeyConfig.practice.click_volume;setMetro(meta.metronome??lowkeyConfig.practice.metronome);notes=meta.notes;duration=audio.duration;A=0;B=duration;looping=false;mode='';mix();loopUI();
+ songId=id;showView(entry.settings?.view??lowkeyConfig.practice.view);Object.assign(meta,entry.settings||{});setSync(meta.syncMs);$('clickVol').value=meta.clickVolume??lowkeyConfig.practice.click_volume;$('countIn').checked=meta.countIn??lowkeyConfig.practice.count_in;setMetro(meta.metronome??lowkeyConfig.practice.metronome);notes=meta.notes;duration=audio.duration;A=0;B=duration;looping=false;mode='';mix();loopUI();
  restoreMeter(meta,manual);$('total').textContent=time(duration);$('seek').max=duration;$('title').textContent=titleOf(entry);restoreReference(meta);
  $('summary').textContent=chartBeats?notes.length+' chart notes':notes.length+' detected note'+(notes.length===1?'':'s')+' · Estimated rhythm and fingering';
  if(meta.engine)$('summary').textContent+=' · Stems via '+meta.engine;
@@ -379,13 +389,58 @@ async function save(channel){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([new Uint8Array(raw,0,44+n*2)],{type:'audio/wav'}));a.download=$('title').textContent+(channel?' - band.wav':' - bass.wav');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 $('saveBass').onclick=()=>save(0);$('saveBand').onclick=()=>save(1);
-function play(){setup();if(audio.paused){if(looping&&(audio.currentTime<A||audio.currentTime>=B))audio.currentTime=A;audio.play().catch(e=>{if(e.name!=='AbortError')$('error').textContent=e.message})}else audio.pause()}
+let countIn=null;
+function cancelCountIn(){
+ if(!countIn)return;
+ clearTimeout(countIn.timer);
+ for(const tone of countIn.tones){tone.stop();tone.disconnect()}
+ countIn=null;
+ $('play').textContent='▶';$('play').ariaLabel='Play';
+ oldPulse=-1;
+ if(duration&&beatPlan)showPulse(audio.currentTime)
+}
+function startAudio(){
+ audio.play().catch(e=>{if(e.name!=='AbortError')$('error').textContent=e.message})
+}
+function beginCountIn(){
+ stopSample();
+ stopClicks();
+ prepareClickBus();
+ const {count,interval}=countInTiming(beatPlan,audio.currentTime,audio.playbackRate);
+ const run=countIn={tones:new Set(),start:ctx.currentTime+.025,timer:null};
+ $('play').textContent='■';$('play').ariaLabel='Cancel count-in';
+ for(let i=0;i<count;i++)queueClick(run.start+i*interval,i===0,run.tones);
+ // Use the audio clock so UI timer delays never accumulate from beat to beat.
+ function advance(){
+  if(countIn!==run)return;
+  const elapsed=ctx.currentTime-run.start;
+  const beat=Math.max(0,Math.floor(elapsed/interval));
+  if(beat>=count){
+   cancelCountIn();
+   startAudio();
+   return
+  }
+  $('beatReadout').textContent='Count-in · '+(beat+1)+' / '+count;
+  run.timer=setTimeout(advance,Math.max(1,Math.ceil(((beat+1)*interval-elapsed)*1000)))
+ }
+ advance()
+}
+function play(){
+ if(countIn){cancelCountIn();return}
+ setup();
+ if(!audio.paused){audio.pause();return}
+ if(looping&&(audio.currentTime<A||audio.currentTime>=B))audio.currentTime=A;
+ else if(audio.ended)audio.currentTime=0;
+ if($('countIn').checked&&beatPlan)beginCountIn();
+ else startAudio()
+}
 $('play').onclick=play;
 audio.onratechange=()=>{oldPulse=-1};
 audio.onplay=()=>{$('play').textContent='Ⅱ';$('play').ariaLabel='Pause'};
-audio.onpause=()=>{$('play').textContent='▶';$('play').ariaLabel='Play'};
-$('speed').onchange=()=>audio.playbackRate=+$('speed').value;
+audio.onpause=()=>{if(countIn)return;$('play').textContent='▶';$('play').ariaLabel='Play'};
+$('speed').onchange=()=>{cancelCountIn();audio.playbackRate=+$('speed').value};
 function seekTo(t){
+ cancelCountIn();
  if(looping&&(t<A||t>=B)){looping=false;loopUI()}
  audio.currentTime=t
 }
@@ -405,6 +460,7 @@ function goToStart(stop=false){
 $('toStart').onclick=()=>goToStart();
 $('seek').oninput=()=>seekTo(+$('seek').value);
 function loopUI(){
+ cancelCountIn();
  const stamp=t=>time(t)+'.'+String(Math.floor(t*100)%100).padStart(2,'0');
  restartClicks();$('a').textContent='A '+stamp(A);$('b').textContent='B '+stamp(B);
  $('loop').classList.toggle('on',looping);$('loop').setAttribute('aria-pressed',String(looping));
@@ -416,6 +472,7 @@ $('loop').onclick=()=>{looping=!looping;if(looping)audio.currentTime=A;loopUI()}
 audio.onended=()=>{if(looping){audio.currentTime=A;audio.play()}};
 window.onkeydown=e=>{
  if(!duration||loading||$('techEditor').open||e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='Escape'&&countIn){cancelCountIn();return}
  if(e.key==='Escape'&&selection){cancelSelection();return}
  const rewind=e.key==='w'||e.key==='W';
  if(!rewind&&e.code!=='Space'&&e.key!==' ')return;
@@ -485,7 +542,7 @@ function draw(){
  $('bpm').value=bpm;$('offset').value=Math.max(-10,Math.min(10,+$('offset').value||0));
  beatPlan=planBeats();
  const {bars,tickAt,tickTime}=beatPlan,ticks=beatPlan.times.length-1,phase=tickTime(0);
- showPulse(audio.currentTime);
+ if(!countIn)showPulse(audio.currentTime);
  const mode=$('fingering').value;
  const usePdf=$('pdf').checked&&mode!=='original'&&(!companion||level===2);
  const legacy=usePdf&&!importedPdf?positionGuide:null;
@@ -709,7 +766,8 @@ function tick(){
  requestAnimationFrame(tick);if(!duration||loading)return;
  let t=audio.currentTime;if(looping&&!audio.paused&&t>=B)t=audio.currentTime=A;
  $('seek').value=t;$('now').textContent=time(t);
- showPulse(t);t-=syncMs/1000;updateCues(t);
+ if(!countIn)showPulse(t);
+ t-=syncMs/1000;updateCues(t);
  let lo=0,hi=events.length;while(lo<hi){let mid=(lo+hi)>>1;if(events[mid].t<=t)lo=mid+1;else hi=mid}
  let ev=events[lo-1];
  const active=ev&&t<ev.release&&!audio.ended?ev:null;
